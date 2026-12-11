@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T16:55:06+00:00",
+ "generated_at": "2026-12-11T17:14:41+00:00",
  "letter_date": "2026-11-24",
  "eci": {
   "source": "Epoch AI, Epoch Capabilities Index (CC BY 4.0)",
@@ -681,8 +681,8 @@
     "base_date": "2026-11-24",
     "base_close": 81.91,
     "latest_date": "2026-12-11",
-    "latest_close": 118.4,
-    "return_since_letter": 0.4455,
+    "latest_close": 118.64,
+    "return_since_letter": 0.4484,
     "series": [
      {
       "date": "2026-11-24",
@@ -734,7 +734,7 @@
      },
      {
       "date": "2026-12-11",
-      "idx": 144.55
+      "idx": 144.84
      }
     ]
    },
@@ -873,8 +873,8 @@
     "base_date": "2026-11-24",
     "base_close": 156.41,
     "latest_date": "2026-12-11",
-    "latest_close": 178.4,
-    "return_since_letter": 0.1406,
+    "latest_close": 177.26,
+    "return_since_letter": 0.1333,
     "series": [
      {
       "date": "2026-11-24",
@@ -926,7 +926,7 @@
      },
      {
       "date": "2026-12-11",
-      "idx": 114.06
+      "idx": 113.33
      }
     ]
    },
@@ -937,8 +937,8 @@
     "base_date": "2026-11-24",
     "base_close": 16.76,
     "latest_date": "2026-12-11",
-    "latest_close": 26.035,
-    "return_since_letter": 0.5534,
+    "latest_close": 26.32,
+    "return_since_letter": 0.5704,
     "series": [
      {
       "date": "2026-11-24",
@@ -990,7 +990,7 @@
      },
      {
       "date": "2026-12-11",
-      "idx": 155.34
+      "idx": 157.04
      }
     ]
    },
@@ -1065,8 +1065,8 @@
     "base_date": "2026-11-24",
     "base_close": 42.605,
     "latest_date": "2026-12-11",
-    "latest_close": 41.665,
-    "return_since_letter": -0.0221,
+    "latest_close": 41.47,
+    "return_since_letter": -0.0266,
     "series": [
      {
       "date": "2026-11-24",
@@ -1118,7 +1118,7 @@
      },
      {
       "date": "2026-12-11",
-      "idx": 97.79
+      "idx": 97.34
      }
     ]
    },
@@ -1129,8 +1129,8 @@
     "base_date": "2026-11-24",
     "base_close": 87.31,
     "latest_date": "2026-12-11",
-    "latest_close": 85.3885,
-    "return_since_letter": -0.022,
+    "latest_close": 84.92,
+    "return_since_letter": -0.0274,
     "series": [
      {
       "date": "2026-11-24",
@@ -1182,7 +1182,7 @@
      },
      {
       "date": "2026-12-11",
-      "idx": 97.8
+      "idx": 97.26
      }
     ]
    },
@@ -1193,8 +1193,8 @@
     "base_date": "2026-11-24",
     "base_close": 12.95,
     "latest_date": "2026-12-11",
-    "latest_close": 12.545,
-    "return_since_letter": -0.0313,
+    "latest_close": 12.51,
+    "return_since_letter": -0.034,
     "series": [
      {
       "date": "2026-11-24",
@@ -1246,7 +1246,7 @@
      },
      {
       "date": "2026-12-11",
-      "idx": 96.87
+      "idx": 96.6
      }
     ]
    },
@@ -1257,8 +1257,8 @@
     "base_date": "2026-11-24",
     "base_close": 155.38,
     "latest_date": "2026-12-11",
-    "latest_close": 126.3991,
-    "return_since_letter": -0.1865,
+    "latest_close": 126.62,
+    "return_since_letter": -0.1851,
     "series": [
      {
       "date": "2026-11-24",
@@ -1310,7 +1310,7 @@
      },
      {
       "date": "2026-12-11",
-      "idx": 81.35
+      "idx": 81.49
      }
     ]
    },
@@ -1321,8 +1321,8 @@
     "base_date": "2026-11-24",
     "base_close": 496.13,
     "latest_date": "2026-12-11",
-    "latest_close": 440.335,
-    "return_since_letter": -0.1125,
+    "latest_close": 441.24,
+    "return_since_letter": -0.1106,
     "series": [
      {
       "date": "2026-11-24",
@@ -1374,7 +1374,7 @@
      },
      {
       "date": "2026-12-11",
-      "idx": 88.75
+      "idx": 88.94
      }
     ]
    },
@@ -1385,8 +1385,8 @@
     "base_date": "2026-11-24",
     "base_close": 354.07,
     "latest_date": "2026-12-11",
-    "latest_close": 340.12,
-    "return_since_letter": -0.0394,
+    "latest_close": 340.42,
+    "return_since_letter": -0.0386,
     "series": [
      {
       "date": "2026-11-24",
@@ -1438,7 +1438,7 @@
      },
      {
       "date": "2026-12-11",
-      "idx": 96.06
+      "idx": 96.14
      }
     ]
    },
@@ -1449,8 +1449,8 @@
     "base_date": "2026-11-24",
     "base_close": 1336.0601,
     "latest_date": "2026-12-11",
-    "latest_close": 1309.02,
-    "return_since_letter": -0.0202,
+    "latest_close": 1312.37,
+    "return_since_letter": -0.0177,
     "series": [
      {
       "date": "2026-11-24",
@@ -1502,7 +1502,7 @@
      },
      {
       "date": "2026-12-11",
-      "idx": 97.98
+      "idx": 98.23
      }
     ]
    },
@@ -1513,8 +1513,8 @@
     "base_date": "2026-11-24",
     "base_close": 1407.59,
     "latest_date": "2026-12-11",
-    "latest_close": 1383.23,
-    "return_since_letter": -0.0173,
+    "latest_close": 1384.7051,
+    "return_since_letter": -0.0163,
     "series": [
      {
       "date": "2026-11-24",
@@ -1566,7 +1566,7 @@
      },
      {
       "date": "2026-12-11",
-      "idx": 98.27
+      "idx": 98.37
      }
     ]
    },
@@ -1577,8 +1577,8 @@
     "base_date": "2026-11-24",
     "base_close": 426.75,
     "latest_date": "2026-12-11",
-    "latest_close": 426.29,
-    "return_since_letter": -0.0011,
+    "latest_close": 427.41,
+    "return_since_letter": 0.0015,
     "series": [
      {
       "date": "2026-11-24",
@@ -1630,7 +1630,7 @@
      },
      {
       "date": "2026-12-11",
-      "idx": 99.89
+      "idx": 100.15
      }
     ]
    },
@@ -1641,8 +1641,8 @@
     "base_date": "2026-11-24",
     "base_close": 718.78,
     "latest_date": "2026-12-11",
-    "latest_close": 709.08,
-    "return_since_letter": -0.0135,
+    "latest_close": 709.73,
+    "return_since_letter": -0.0126,
     "series": [
      {
       "date": "2026-11-24",
@@ -1694,7 +1694,7 @@
      },
      {
       "date": "2026-12-11",
-      "idx": 98.65
+      "idx": 98.74
      }
     ]
    },
@@ -1705,8 +1705,8 @@
     "base_date": "2026-11-24",
     "base_close": 95.35,
     "latest_date": "2026-12-11",
-    "latest_close": 98.47,
-    "return_since_letter": 0.0327,
+    "latest_close": 98.44,
+    "return_since_letter": 0.0324,
     "series": [
      {
       "date": "2026-11-24",
@@ -1758,7 +1758,7 @@
      },
      {
       "date": "2026-12-11",
-      "idx": 103.27
+      "idx": 103.24
      }
     ]
    }
@@ -1830,7 +1830,7 @@
      },
      {
       "above": 2.5,
-      "p": 0.979
+      "p": 0.9795
      },
      {
       "above": 2.6,
@@ -1842,7 +1842,7 @@
      },
      {
       "above": 2.8,
-      "p": 0.79
+      "p": 0.795
      },
      {
       "above": 2.9,
@@ -1858,7 +1858,7 @@
      },
      {
       "above": 3.2,
-      "p": 0.0515
+      "p": 0.051
      },
      {
       "above": 3.3,
@@ -1874,7 +1874,7 @@
      }
     ],
     "url": "https://polymarket.com/event/h100-average-rental-price-in-december-2026",
-    "volume_usd": 3937208
+    "volume_usd": 3937210
    },
    {
     "month": "2027-01",
@@ -1934,7 +1934,7 @@
      },
      {
       "above": 3.4,
-      "p": 0.155
+      "p": 0.145
      },
      {
       "above": 3.5,
@@ -2568,6 +2568,138 @@
   }
  },
  "capex": {
-  "error": "RuntimeError: SEC_USER_AGENT is not set; capex feed skipped"
+  "source": "SEC EDGAR XBRL: cash paid for property and equipment, Microsoft, Alphabet, Amazon, Meta",
+  "source_url": "https://www.sec.gov/edgar",
+  "series": [
+   {
+    "quarter_end": "2023-03-31",
+    "total_busd": 33.9,
+    "Microsoft": 6.6,
+    "Alphabet": 6.3,
+    "Amazon": 14.2,
+    "Meta": 6.8
+   },
+   {
+    "quarter_end": "2023-06-30",
+    "total_busd": 33.4,
+    "Microsoft": 8.9,
+    "Alphabet": 6.9,
+    "Amazon": 11.5,
+    "Meta": 6.1
+   },
+   {
+    "quarter_end": "2023-09-30",
+    "total_busd": 36.9,
+    "Microsoft": 9.9,
+    "Alphabet": 8.1,
+    "Amazon": 12.5,
+    "Meta": 6.5
+   },
+   {
+    "quarter_end": "2023-12-31",
+    "total_busd": 42.9,
+    "Microsoft": 9.7,
+    "Alphabet": 11.0,
+    "Amazon": 14.6,
+    "Meta": 7.6
+   },
+   {
+    "quarter_end": "2024-03-31",
+    "total_busd": 44.3,
+    "Microsoft": 11.0,
+    "Alphabet": 12.0,
+    "Amazon": 14.9,
+    "Meta": 6.4
+   },
+   {
+    "quarter_end": "2024-06-30",
+    "total_busd": 52.9,
+    "Microsoft": 13.9,
+    "Alphabet": 13.2,
+    "Amazon": 17.6,
+    "Meta": 8.2
+   },
+   {
+    "quarter_end": "2024-09-30",
+    "total_busd": 58.9,
+    "Microsoft": 14.9,
+    "Alphabet": 13.1,
+    "Amazon": 22.6,
+    "Meta": 8.3
+   },
+   {
+    "quarter_end": "2024-12-31",
+    "total_busd": 72.3,
+    "Microsoft": 15.8,
+    "Alphabet": 14.3,
+    "Amazon": 27.8,
+    "Meta": 14.4
+   },
+   {
+    "quarter_end": "2025-03-31",
+    "total_busd": 71.9,
+    "Microsoft": 16.7,
+    "Alphabet": 17.2,
+    "Amazon": 25.0,
+    "Meta": 12.9
+   },
+   {
+    "quarter_end": "2025-06-30",
+    "total_busd": 88.2,
+    "Microsoft": 17.1,
+    "Alphabet": 22.4,
+    "Amazon": 32.2,
+    "Meta": 16.5
+   },
+   {
+    "quarter_end": "2025-09-30",
+    "total_busd": 97.3,
+    "Microsoft": 19.4,
+    "Alphabet": 24.0,
+    "Amazon": 35.1,
+    "Meta": 18.8
+   },
+   {
+    "quarter_end": "2025-12-31",
+    "total_busd": 118.6,
+    "Microsoft": 29.9,
+    "Alphabet": 27.9,
+    "Amazon": 39.5,
+    "Meta": 21.4
+   },
+   {
+    "quarter_end": "2026-03-31",
+    "total_busd": 129.8,
+    "Microsoft": 30.9,
+    "Alphabet": 35.7,
+    "Amazon": 44.2,
+    "Meta": 19.0
+   },
+   {
+    "quarter_end": "2026-06-30",
+    "total_busd": 165.1,
+    "Microsoft": 35.8,
+    "Alphabet": 44.9,
+    "Amazon": 54.2,
+    "Meta": 30.1
+   },
+   {
+    "quarter_end": "2026-09-30",
+    "total_busd": 201.9,
+    "Microsoft": 39.4,
+    "Alphabet": 51.4,
+    "Amazon": 77.3,
+    "Meta": 33.9
+   }
+  ],
+  "latest": {
+   "quarter_end": "2026-09-30",
+   "total_busd": 201.9,
+   "Microsoft": 39.4,
+   "Alphabet": 51.4,
+   "Amazon": 77.3,
+   "Meta": 33.9
+  },
+  "yoy_growth": 1.075
  }
 }
