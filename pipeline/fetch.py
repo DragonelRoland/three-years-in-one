@@ -4,7 +4,7 @@
 Writes data/series.json. Each source is independent: if one fails, its key holds
 {"error": "..."} and the others are still written.
 """
-import csv, io, json, re, sys, urllib.parse, urllib.request
+import csv, io, json, os, re, sys, urllib.parse, urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
@@ -190,11 +190,56 @@ def gpu_index():
             "h100": rows, "at_letter": at_letter[-1] if at_letter else None, "latest": rows[-1]}
 
 
+# ---------- Hyperscaler capital expenditure (SEC EDGAR XBRL) ----------
+CAPEX = {  # company: (CIK, XBRL concept for purchases of property and equipment)
+    "Microsoft": ("0000789019", "PaymentsToAcquirePropertyPlantAndEquipment"),
+    "Alphabet": ("0001652044", "PaymentsToAcquirePropertyPlantAndEquipment"),
+    "Amazon": ("0001018724", "PaymentsToAcquireProductiveAssets"),
+    "Meta": ("0001326801", "PaymentsToAcquirePropertyPlantAndEquipment"),
+}
+SEC_UA = os.environ.get("SEC_USER_AGENT")  # the SEC rejects requests without a contact email; set it outside the repo
+
+
+def capex():
+    """Filings report cash flow year-to-date, so single quarters come from differencing."""
+    if not SEC_UA:
+        raise RuntimeError("SEC_USER_AGENT is not set; capex feed skipped")
+    by_company = {}
+    for name, (cik, concept) in CAPEX.items():
+        req = urllib.request.Request(f"https://data.sec.gov/api/xbrl/companyconcept/CIK{cik}/us-gaap/{concept}.json",
+                                     headers={"User-Agent": SEC_UA})
+        with urllib.request.urlopen(req, timeout=40) as r:
+            facts = json.loads(r.read())["units"]["USD"]
+        spans = {}                                   # (start, end) -> value, latest filing wins
+        for f in sorted(facts, key=lambda f: f["filed"]):
+            if "start" in f:
+                spans[(f["start"], f["end"])] = f["val"]
+        quarters = {}
+        for start in sorted({s for s, _ in spans}):
+            prev_val = 0
+            for (s, end), val in sorted((k, v) for k, v in spans.items() if k[0] == start):
+                days = (date.fromisoformat(end) - date.fromisoformat(s)).days
+                if days > 380:
+                    continue
+                quarters[end] = val - prev_val   # the part of the year since the previous period end
+                prev_val = val
+        by_company[name] = {e: v for e, v in quarters.items() if e >= "2023-01-01"}
+    ends = sorted(set.intersection(*[set(q) for q in by_company.values()]))
+    series = [{"quarter_end": e, "total_busd": round(sum(q[e] for q in by_company.values()) / 1e9, 1),
+               **{n: round(q[e] / 1e9, 1) for n, q in by_company.items()}} for e in ends]
+    latest = series[-1]
+    year_ago = next((r for r in series if r["quarter_end"][:4] == str(int(latest["quarter_end"][:4]) - 1)
+                     and r["quarter_end"][5:] == latest["quarter_end"][5:]), None)
+    return {"source": "SEC EDGAR XBRL: cash paid for property and equipment, Microsoft, Alphabet, Amazon, Meta",
+            "source_url": "https://www.sec.gov/edgar", "series": series, "latest": latest,
+            "yoy_growth": round(latest["total_busd"] / year_ago["total_busd"] - 1, 3) if year_ago else None}
+
+
 def main():
     result = {"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "letter_date": LETTER_DATE}
     previous = json.loads(OUT.read_text()) if OUT.exists() else {}
     for name, fn in [("eci", eci), ("real_yields", real_yields), ("prices", prices),
-                     ("polymarket", polymarket), ("gpu_index", gpu_index)]:
+                     ("polymarket", polymarket), ("gpu_index", gpu_index), ("capex", capex)]:
         try:
             result[name] = fn()
             print(f"ok    {name}", file=sys.stderr)
