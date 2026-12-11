@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-11T16:49:45+00:00",
+ "generated_at": "2026-12-11T16:50:36+00:00",
  "letter_date": "2026-11-24",
  "eci": {
   "source": "Epoch AI, Epoch Capabilities Index (CC BY 4.0)",
@@ -681,8 +681,8 @@
     "base_date": "2026-11-24",
     "base_close": 81.91,
     "latest_date": "2026-12-11",
-    "latest_close": 117.92,
-    "return_since_letter": 0.4396,
+    "latest_close": 117.87,
+    "return_since_letter": 0.439,
     "series": [
      {
       "date": "2026-11-24",
@@ -734,7 +734,7 @@
      },
      {
       "date": "2026-12-11",
-      "idx": 143.96
+      "idx": 143.9
      }
     ]
    },
@@ -873,8 +873,8 @@
     "base_date": "2026-11-24",
     "base_close": 156.41,
     "latest_date": "2026-12-11",
-    "latest_close": 177.43,
-    "return_since_letter": 0.1344,
+    "latest_close": 177.71,
+    "return_since_letter": 0.1362,
     "series": [
      {
       "date": "2026-11-24",
@@ -926,7 +926,7 @@
      },
      {
       "date": "2026-12-11",
-      "idx": 113.44
+      "idx": 113.62
      }
     ]
    },
@@ -937,8 +937,8 @@
     "base_date": "2026-11-24",
     "base_close": 16.76,
     "latest_date": "2026-12-11",
-    "latest_close": 25.605,
-    "return_since_letter": 0.5277,
+    "latest_close": 25.59,
+    "return_since_letter": 0.5268,
     "series": [
      {
       "date": "2026-11-24",
@@ -990,7 +990,7 @@
      },
      {
       "date": "2026-12-11",
-      "idx": 152.77
+      "idx": 152.68
      }
     ]
    },
@@ -1065,8 +1065,8 @@
     "base_date": "2026-11-24",
     "base_close": 42.605,
     "latest_date": "2026-12-11",
-    "latest_close": 41.095,
-    "return_since_letter": -0.0354,
+    "latest_close": 41.22,
+    "return_since_letter": -0.0325,
     "series": [
      {
       "date": "2026-11-24",
@@ -1118,7 +1118,7 @@
      },
      {
       "date": "2026-12-11",
-      "idx": 96.46
+      "idx": 96.75
      }
     ]
    },
@@ -1129,8 +1129,8 @@
     "base_date": "2026-11-24",
     "base_close": 87.31,
     "latest_date": "2026-12-11",
-    "latest_close": 84.35,
-    "return_since_letter": -0.0339,
+    "latest_close": 84.5684,
+    "return_since_letter": -0.0314,
     "series": [
      {
       "date": "2026-11-24",
@@ -1182,7 +1182,7 @@
      },
      {
       "date": "2026-12-11",
-      "idx": 96.61
+      "idx": 96.86
      }
     ]
    },
@@ -1193,8 +1193,8 @@
     "base_date": "2026-11-24",
     "base_close": 12.95,
     "latest_date": "2026-12-11",
-    "latest_close": 12.4301,
-    "return_since_letter": -0.0401,
+    "latest_close": 12.455,
+    "return_since_letter": -0.0382,
     "series": [
      {
       "date": "2026-11-24",
@@ -1246,7 +1246,7 @@
      },
      {
       "date": "2026-12-11",
-      "idx": 95.99
+      "idx": 96.18
      }
     ]
    },
@@ -1257,8 +1257,8 @@
     "base_date": "2026-11-24",
     "base_close": 155.38,
     "latest_date": "2026-12-11",
-    "latest_close": 125.9214,
-    "return_since_letter": -0.1896,
+    "latest_close": 126.06,
+    "return_since_letter": -0.1887,
     "series": [
      {
       "date": "2026-11-24",
@@ -1310,7 +1310,7 @@
      },
      {
       "date": "2026-12-11",
-      "idx": 81.04
+      "idx": 81.13
      }
     ]
    },
@@ -1321,8 +1321,8 @@
     "base_date": "2026-11-24",
     "base_close": 496.13,
     "latest_date": "2026-12-11",
-    "latest_close": 439.8403,
-    "return_since_letter": -0.1135,
+    "latest_close": 440.13,
+    "return_since_letter": -0.1129,
     "series": [
      {
       "date": "2026-11-24",
@@ -1374,7 +1374,7 @@
      },
      {
       "date": "2026-12-11",
-      "idx": 88.65
+      "idx": 88.71
      }
     ]
    },
@@ -1385,8 +1385,8 @@
     "base_date": "2026-11-24",
     "base_close": 354.07,
     "latest_date": "2026-12-11",
-    "latest_close": 340.21,
-    "return_since_letter": -0.0391,
+    "latest_close": 340.28,
+    "return_since_letter": -0.0389,
     "series": [
      {
       "date": "2026-11-24",
@@ -1438,7 +1438,7 @@
      },
      {
       "date": "2026-12-11",
-      "idx": 96.09
+      "idx": 96.11
      }
     ]
    },
@@ -1449,8 +1449,8 @@
     "base_date": "2026-11-24",
     "base_close": 1336.0601,
     "latest_date": "2026-12-11",
-    "latest_close": 1304.9399,
-    "return_since_letter": -0.0233,
+    "latest_close": 1306.7,
+    "return_since_letter": -0.022,
     "series": [
      {
       "date": "2026-11-24",
@@ -1502,7 +1502,7 @@
      },
      {
       "date": "2026-12-11",
-      "idx": 97.67
+      "idx": 97.8
      }
     ]
    },
@@ -1513,8 +1513,8 @@
     "base_date": "2026-11-24",
     "base_close": 1407.59,
     "latest_date": "2026-12-11",
-    "latest_close": 1385.95,
-    "return_since_letter": -0.0154,
+    "latest_close": 1385.7671,
+    "return_since_letter": -0.0155,
     "series": [
      {
       "date": "2026-11-24",
@@ -1566,7 +1566,7 @@
      },
      {
       "date": "2026-12-11",
-      "idx": 98.46
+      "idx": 98.45
      }
     ]
    },
@@ -1577,8 +1577,8 @@
     "base_date": "2026-11-24",
     "base_close": 426.75,
     "latest_date": "2026-12-11",
-    "latest_close": 424.502,
-    "return_since_letter": -0.0053,
+    "latest_close": 425.13,
+    "return_since_letter": -0.0038,
     "series": [
      {
       "date": "2026-11-24",
@@ -1630,7 +1630,7 @@
      },
      {
       "date": "2026-12-11",
-      "idx": 99.47
+      "idx": 99.62
      }
     ]
    },
@@ -1641,8 +1641,8 @@
     "base_date": "2026-11-24",
     "base_close": 718.78,
     "latest_date": "2026-12-11",
-    "latest_close": 708.6,
-    "return_since_letter": -0.0142,
+    "latest_close": 708.89,
+    "return_since_letter": -0.0138,
     "series": [
      {
       "date": "2026-11-24",
@@ -1694,7 +1694,7 @@
      },
      {
       "date": "2026-12-11",
-      "idx": 98.58
+      "idx": 98.62
      }
     ]
    },
@@ -1705,8 +1705,8 @@
     "base_date": "2026-11-24",
     "base_close": 95.35,
     "latest_date": "2026-12-11",
-    "latest_close": 98.29,
-    "return_since_letter": 0.0308,
+    "latest_close": 98.375,
+    "return_since_letter": 0.0317,
     "series": [
      {
       "date": "2026-11-24",
@@ -1758,7 +1758,7 @@
      },
      {
       "date": "2026-12-11",
-      "idx": 103.08
+      "idx": 103.17
      }
     ]
    }
@@ -1830,7 +1830,7 @@
      },
      {
       "above": 2.5,
-      "p": 0.978
+      "p": 0.979
      },
      {
       "above": 2.6,
