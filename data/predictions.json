@@ -1,0 +1,246 @@
+{
+  "letter": {
+    "title": "Situational Awareness LP, Letter 5 (Q3 2026)",
+    "date": "2026-11-24",
+    "pages": 167,
+    "fund_reported": {
+      "as_of": "2026-09-30",
+      "q3_2026_net": -0.65,
+      "ytd_2026_net": 0.885,
+      "since_launch_net": 4.776,
+      "note": "Net returns as stated in the letter. The fund reports only in its letters, so this block changes once a quarter."
+    }
+  },
+  "verdicts_reviewed": "2026-12-11",
+  "verdicts_note": "Draft verdicts written for v1. No verdict has been reviewed by a second person.",
+  "scenarios": [
+    {"id": "market", "label": "Market", "from": 0.3, "to": 0.6, "text": "AI progress slows in 2027. The letter says prices imply this."},
+    {"id": "normal", "label": "Normal year", "from": 0.6, "to": 1.5, "text": "Progress continues at the 2024-25 pace. The letter says even this gives the labs a $500B run rate."},
+    {"id": "paced", "label": "Paced", "from": 1.5, "to": 2.5, "text": "Regulation or coordination slows an accelerating field to about 2x."},
+    {"id": "salp", "label": "SALP base case", "from": 2.5, "to": 4.0, "text": "Three years of progress in one. Labs exit 2027 above a $1T run rate."},
+    {"id": "extreme", "label": "Upper range", "from": 4.0, "to": 6.0, "text": "The top of the letter's 2-6x model range."}
+  ],
+  "groups": [
+    {"id": "pace", "label": "Pace of AI progress"},
+    {"id": "revenue", "label": "Lab revenue and Anthropic"},
+    {"id": "compute", "label": "Compute, memory and capex"},
+    {"id": "politics", "label": "Politics and risk"},
+    {"id": "physical", "label": "Robotics"},
+    {"id": "assets", "label": "After superintelligence: asset prices"}
+  ],
+  "predictions": [
+    {
+      "id": "three-x-year", "group": "pace", "pages": [28, 11, 58],
+      "title": "2027 brings three years of AI progress in one",
+      "claim": "The letter's best guess is that 2027 delivers about three years of progress at the 2024-25 pace. Its model gives a range of two to six.",
+      "salp": "about 3x (range 2-6x)", "market": "0.3-0.6x, as the letter reads prices", "due": "2028-01-31",
+      "status": "no_signal", "confidence": "n/a",
+      "verdict": "The 2027 window has not opened. The only public reading is the 2026 pace: the frontier of Epoch's index gained points at 0.9x the 2024-25 rate this year.",
+      "measure": "Points gained by the frontier of the Epoch Capabilities Index in 2027, divided by the average yearly gain in 2024-25. This proxy is ours, not the letter's.",
+      "changes_verdict": "First reading once two frontier models have been released in 2027.",
+      "chart": "eci",
+      "evidence": [
+        {"date": "2026-11-09", "title": "Epoch Capabilities Index: Claude Fable 5.2 sets the frontier at 172.9", "url": "https://epoch.ai/data", "source": "Epoch AI", "leans": "neutral"},
+        {"date": "2026-12-09", "title": "A check of whether the AI 2027 scenario is on track", "url": "https://www.technologyreview.com/2026/12/09/1151901/ai-2027-report-checked-if-on-track/", "source": "MIT Technology Review", "leans": "neutral"}
+      ]
+    },
+    {
+      "id": "two-x-by-end-2026", "group": "pace", "pages": [10, 26],
+      "title": "AI progress runs at 2x its old pace by the end of 2026",
+      "claim": "The letter estimates that AI doing the labs' research sped overall progress up to 1.5x by late summer 2026 and to 2x by year end.",
+      "salp": "2x by 31 Dec 2026", "market": "not stated", "due": "2026-12-31",
+      "status": "leans_market", "confidence": "low",
+      "verdict": "On the public proxy, 2026 ran at 0.9x the 2024-25 pace, not 1.5-2x. The claim is about research speed inside the labs, which released models show only with a delay, so this is a weak reading.",
+      "measure": "Same Epoch proxy as above, for 2026.",
+      "changes_verdict": "A frontier release before 31 December, or lab disclosures of research speed-up.",
+      "chart": "eci",
+      "evidence": [
+        {"date": "2026-11-09", "title": "Epoch Capabilities Index data", "url": "https://epoch.ai/data", "source": "Epoch AI", "leans": "market"}
+      ]
+    },
+    {
+      "id": "rd-automation", "group": "pace", "pages": [17],
+      "title": "Claude fully automates half of Anthropic's R&D by June 2027 and 95% by November 2027",
+      "claim": "Projection from the pace at which Claude has moved between Anthropic's autonomy levels, about seven months per level.",
+      "salp": "50% by June 2027, 95% by Nov 2027", "market": "not stated", "due": "2027-06-30",
+      "status": "no_signal", "confidence": "n/a",
+      "verdict": "No public measurement exists yet. It depends on what Anthropic discloses.",
+      "measure": "Anthropic's own statements on autonomy levels, in filings and safety reports.",
+      "changes_verdict": "Any Anthropic disclosure that names the share of research work done without people.",
+      "chart": null, "evidence": []
+    },
+    {
+      "id": "superintelligence-2028", "group": "pace", "pages": [29, 148],
+      "title": "Superhuman AI researchers by end of 2027, superintelligence in 2028",
+      "claim": "The letter calls superhuman automated AI researchers by the end of 2027 highly plausible and says superintelligence follows in 2028 unless regulation bans it.",
+      "salp": "end of 2027, then 2028", "market": "not stated", "due": "2028-12-31",
+      "status": "no_signal", "confidence": "n/a",
+      "verdict": "Too early, and there is no agreed test. The evidence used will be named when this is scored.",
+      "measure": "Lab claims and independent evaluations.",
+      "changes_verdict": "A lab stating that its models run its research end to end.",
+      "chart": null, "evidence": []
+    },
+    {
+      "id": "labs-one-trillion", "group": "revenue", "pages": [40, 42, 75],
+      "title": "OpenAI and Anthropic together exit 2027 above a $1 trillion revenue run rate",
+      "claim": "The letter expects the two labs to pass $1T of annualised revenue by the end of 2027, with Anthropic alone at many hundreds of billions.",
+      "salp": "above $1T combined", "market": "$120-200B for Anthropic alone (buyside, per the letter)", "due": "2028-02-28",
+      "status": "no_signal", "confidence": "n/a",
+      "verdict": "No outcome data yet. The market disagrees with the letter: Polymarket puts Anthropic's full-year 2027 revenue at a median of about $145B and gives 18% to anything above $180B. Full-year revenue is lower than an exit run rate, so the two numbers are not the same measure.",
+      "measure": "Run rates the labs disclose. Anthropic reports quarterly as a listed company; OpenAI through press reports.",
+      "changes_verdict": "Anthropic's Q4 2026 results and 2027 guidance, expected February 2027.",
+      "chart": "ant_ladder",
+      "evidence": [
+        {"date": "2026-12-11", "title": "Will Anthropic (ANT) 2027 revenue be above __?", "url": "https://polymarket.com/event/will-anthropic-ant-2027-revenue-be-above", "source": "Polymarket", "leans": "market"},
+        {"date": "2026-11-30", "title": "Leopold Aschenbrenner Predicts $1 Trillion AI Revenue by 2027 After His Fund Lost 65%", "url": "https://www.mitrade.com/insights/news/live-news/article-3-2284487-20261130", "source": "Mitrade", "leans": "neutral"},
+        {"date": "2026-11-29", "title": "Aschenbrenner's 2027 Predictions: A Scorecard We'll Track", "url": "https://fourweekmba.com/ai-aschenbrenners-2027-predictions-a-scorecard-well-track/", "source": "FourWeekMBA", "leans": "neutral"}
+      ]
+    },
+    {
+      "id": "anthropic-10x-2026", "group": "revenue", "pages": [51, 73],
+      "title": "Anthropic's revenue grows about 10x in 2026",
+      "claim": "The letter reads the Q3 2026 slowdown as a pause between product waves and expects roughly 10x for the year.",
+      "salp": "about 10x in 2026", "market": "the slowdown marks the top of the curve (bear case, per the letter)", "due": "2027-02-26",
+      "status": "no_signal", "confidence": "n/a",
+      "verdict": "Resolves with the Q4 2026 report. The market's median for Q1 2027 revenue is about $26B, which annualises to roughly $104B against the $81B run rate the letter gives for October 2026.",
+      "measure": "Anthropic's reported revenue, Q4 2026 against Q4 2025.",
+      "changes_verdict": "The Q4 2026 earnings release.",
+      "chart": null,
+      "evidence": [
+        {"date": "2026-12-11", "title": "Will Anthropic (ANT) Q1 revenue be above __?", "url": "https://polymarket.com/event/will-anthropic-ant-q1-revenue-be-above", "source": "Polymarket", "leans": "neutral"}
+      ]
+    },
+    {
+      "id": "anthropic-rerating", "group": "revenue", "pages": [84, 85],
+      "title": "The market re-rates Anthropic within 6 to 12 months",
+      "claim": "The letter says the market values Anthropic like a slow grower and will come to price AI labs as very good businesses.",
+      "salp": "re-rating by Nov 2027", "market": "IPO priced at 9.3x sell-side 2027 revenue (per the letter)", "due": "2027-11-24",
+      "status": "leans_salp", "confidence": "low",
+      "verdict": "Anthropic's shares are up 46% since the letter's date. That is twelve trading days, before the lock-up expiry, so it is a weak reading.",
+      "measure": "Anthropic's share price and its multiple of consensus revenue.",
+      "changes_verdict": "The price after the lock-up expiry and after Q4 results.",
+      "chart": "px:ANT",
+      "evidence": []
+    },
+    {
+      "id": "anthropic-most-profitable", "group": "revenue", "pages": [77, 78],
+      "title": "Anthropic could be the world's most profitable company by end of 2027",
+      "claim": "By some measures: at its current gross margin it would pass Amazon's gross profit at about $500B of run-rate revenue.",
+      "salp": "by end of 2027, by some measures", "market": "labs seen as cash-burning (per the letter)", "due": "2028-02-28",
+      "status": "no_signal", "confidence": "n/a",
+      "verdict": "Too early. It follows from the revenue prediction above and from margins holding.",
+      "measure": "Anthropic's reported gross and operating profit against Amazon, Nvidia, Samsung and Aramco.",
+      "changes_verdict": "Quarterly filings through 2027.",
+      "chart": null, "evidence": []
+    },
+    {
+      "id": "spot-compute", "group": "compute", "pages": [98, 101, 102, 103],
+      "title": "Rented compute keeps getting more expensive",
+      "claim": "The letter expects spot compute prices to keep rising as AI research automates, and says the market prices a collapse from 2027.",
+      "salp": "rising; far higher in faster scenarios", "market": "collapse from 2027, as the letter reads it", "due": "2027-12-31",
+      "status": "no_signal", "confidence": "n/a",
+      "verdict": "Flat so far. The open H100 index is unchanged since the letter. Polymarket's curve for the Ornn H100 index runs from a median of $2.90 an hour for December 2026 to $2.75 for September 2027, so the traded market prices neither the collapse the letter attributes to it nor a rise.",
+      "measure": "H100 rental price per GPU-hour: an open daily index of list prices, and the Ornn index that Polymarket's markets settle on. The two differ in level because they cover different providers.",
+      "changes_verdict": "A sustained move of either index outside the range of the last three months.",
+      "chart": "h100",
+      "evidence": [
+        {"date": "2026-12-11", "title": "H100 average rental price in September 2027?", "url": "https://polymarket.com/event/h100-average-rental-price-in-september-2027", "source": "Polymarket", "leans": "neutral"},
+        {"date": "2026-12-10", "title": "gpu-price-index: daily GPU rental prices", "url": "https://github.com/ewyluda/gpu-price-index", "source": "GitHub", "leans": "neutral"}
+      ]
+    },
+    {
+      "id": "memory", "group": "compute", "pages": [65, 94, 96],
+      "title": "Memory makers earn enough to buy back half or more of their shares by end of 2027",
+      "claim": "The letter says SK Hynix could buy back over half of itself, and Samsung and Kioxia about three-quarters, from 2027 cash flow, while the market prices an earnings collapse after 2027.",
+      "salp": "shortage and high prices persist", "market": "one more good year, then collapse (per the letter)", "due": "2028-02-28",
+      "status": "no_signal", "confidence": "n/a",
+      "verdict": "Too early. Since the letter, Kioxia is up 19%, SK Hynix 10% and Samsung down 1%. The test is cash flow reported through 2027, not share prices.",
+      "measure": "Free cash flow reported by each company against its market value; memory contract and spot prices.",
+      "changes_verdict": "Q4 2026 earnings in late January 2027.",
+      "chart": "px:000660.KS,285A.T,005930.KS",
+      "evidence": []
+    },
+    {
+      "id": "capex", "group": "compute", "pages": [14, 59, 61, 62],
+      "title": "AI capital spending keeps growing despite a higher cost of capital",
+      "claim": "The letter expects borrowing costs to rise and the build-out to continue anyway, against a market that prices a capex peak in 2027.",
+      "salp": "keeps growing", "market": "peaks in 2027, then falls", "due": "2028-02-28",
+      "status": "no_signal", "confidence": "n/a",
+      "verdict": "Not yet wired to data. The feed is quarterly capital expenditure from the SEC filings of Microsoft, Alphabet, Amazon and Meta.",
+      "measure": "Combined quarterly capex of the four largest buyers, and their guidance for 2027.",
+      "changes_verdict": "Q4 2026 earnings and 2027 guidance, late January 2027.",
+      "chart": null,
+      "evidence": [
+        {"date": "2026-12-08", "title": "AI compute dashboard: capex, lab revenue, GPU rents, credit stress", "url": "https://stephanlivera.github.io/ai-compute-dashboard/", "source": "Stephan Livera", "leans": "neutral"}
+      ]
+    },
+    {
+      "id": "pacing", "group": "politics", "pages": [56, 57, 58],
+      "title": "Some slowing of AI by regulation or agreement is almost certain; a total shutdown has about a 10% chance",
+      "claim": "The letter's base case is a regulated slowdown that still leaves 2027 at about 2x. It puts roughly 10% on a full stop after a major accident.",
+      "salp": "pacing near-certain; shutdown about 10%", "market": "sees little need to pace (per the letter)", "due": "2027-12-31",
+      "status": "no_signal", "confidence": "n/a",
+      "verdict": "No binding federal measure or lab pause since the letter. Prediction markets on data-centre moratoriums exist and will be wired in.",
+      "measure": "Enacted laws, lab pauses, US-China agreements; prediction-market prices on moratoriums.",
+      "changes_verdict": "A state or federal law that limits training or deployment, or a pause announced by a lab.",
+      "chart": null, "evidence": []
+    },
+    {
+      "id": "agent-plagues", "group": "politics", "pages": [55],
+      "title": "The first self-spreading rogue AI agents appear in 2027",
+      "claim": "The letter sees a reasonable chance of agent swarms that copy their own weights out and survive on the internet.",
+      "salp": "reasonable chance in 2027", "market": "not stated", "due": "2027-12-31",
+      "status": "no_signal", "confidence": "n/a",
+      "verdict": "The window has not opened.",
+      "measure": "Incident reports from labs, security firms and regulators.",
+      "changes_verdict": "A confirmed incident of an agent system replicating outside its operator's control.",
+      "chart": null, "evidence": []
+    },
+    {
+      "id": "robotics", "group": "physical", "pages": [107, 108],
+      "title": "Robotics has its ChatGPT moment in late 2027",
+      "claim": "The letter expects general models that work across robot bodies and tasks, and steep gains on robotics benchmarks over 15 months.",
+      "salp": "late 2027; benchmark saturation by about Feb 2028", "market": "not stated", "due": "2028-02-28",
+      "status": "no_signal", "confidence": "n/a",
+      "verdict": "Too early. The letter's baseline is a RoboDojo score of about 65 for the best general model in November 2026.",
+      "measure": "Scores of general models on public robotics benchmarks.",
+      "changes_verdict": "New benchmark results from frontier models.",
+      "chart": null, "evidence": []
+    },
+    {
+      "id": "real-rates", "group": "assets", "pages": [118, 119],
+      "title": "Real interest rates rise and long bonds fall",
+      "claim": "The letter says the AI and robot build-out competes for capital, pushing real yields up and long-dated bond prices down.",
+      "salp": "real yields up", "market": "not stated", "due": "2028-12-31",
+      "status": "no_signal", "confidence": "n/a",
+      "verdict": "Flat. The US 10-year real yield was 2.79% on the letter's date and is 2.80% now.",
+      "measure": "US Treasury 10-year and 30-year real yields.",
+      "changes_verdict": "A move of more than half a percentage point from the level on the letter's date.",
+      "chart": "real_yield",
+      "evidence": []
+    },
+    {
+      "id": "ai-winners-lose", "group": "assets", "pages": [110, 113, 114, 120],
+      "title": "Most of today's AI winners, Nvidia included, lose most of their value",
+      "claim": "The letter says Nvidia sells more chips than expected for a couple of years but cannot last in its current form, and that 400 or more S&P 500 companies will be worth little in five years.",
+      "salp": "most equities lose most of their relative value", "market": "decades of steady earnings", "due": "2031-11-24",
+      "status": "no_signal", "confidence": "n/a",
+      "verdict": "A five-year call. Nvidia is down 19% since the letter, which says nothing yet.",
+      "measure": "Share prices of the companies the letter names, against the S&P 500.",
+      "changes_verdict": "Yearly review.",
+      "chart": "px:NVDA,MSFT,SPY",
+      "evidence": []
+    },
+    {
+      "id": "one-year-test", "group": "assets", "pages": [147],
+      "title": "Within a year, either the fund or the market is plainly wrong",
+      "claim": "The letter's own test of itself: by late November 2027 one side's view of AI will have failed in public.",
+      "salp": "one side clearly wrong by Nov 2027", "market": "AI progress fades", "due": "2027-11-24",
+      "status": "no_signal", "confidence": "n/a",
+      "verdict": "Scored on the letter's anniversary from the predictions above.",
+      "measure": "The tally on this page on 24 November 2027.",
+      "changes_verdict": "The anniversary.",
+      "chart": null, "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="conductor-theme" content="none">
+<meta name="conductor-embed-aspect" content="4:3">
+<title>Three Years in One</title>
+<style>
+:root{
+  color-scheme: light dark;
+  --page: light-dark(#f9f9f9,#0b0b0b); --surface: light-dark(#ffffff,#191919);
+  --ink: light-dark(#191919,#efefef); --ink2: light-dark(#666666,#9c9c9c);
+  --grid: light-dark(#e7e7e7,#303030); --axis: light-dark(#c2c2c2,#474747);
+  --salp: light-dark(#257de0,#338ced); --market: light-dark(#f47230,#e76624); --third: light-dark(#00b894,#00a888);
+  --none: light-dark(#8a8a8a,#7a7a7a);
+  --salp-bg: light-dark(#e6f0fc,#12263d); --market-bg: light-dark(#fdebe1,#3a1f12); --none-bg: light-dark(#efefef,#2a2a2a);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:28px 20px 64px}
+h1{font-size:28px;line-height:1.15;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);margin:34px 0 10px;font-weight:600}
+h3{font-size:14px;margin:0 0 8px;font-weight:600}
+p{margin:0 0 10px}
+.sub{color:var(--ink2);max-width:70ch}
+.meta{color:var(--ink2);font-size:13px;margin-top:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+@media (max-width:860px){.grid3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--grid);border-radius:10px;padding:16px}
+.big{font-size:34px;font-weight:650;letter-spacing:-.02em;line-height:1.1}
+.small{font-size:13px;color:var(--ink2)}
+.tally{display:flex;gap:2px;height:10px;border-radius:5px;overflow:hidden;margin:12px 0 10px}
+.tally i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink2)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:baseline}
+.kv{display:grid;grid-template-columns:1fr auto;gap:2px 12px;font-size:13px;margin-top:10px}
+.kv b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.gauge{position:relative;height:74px;margin:14px 0 4px}
+.gauge .band{position:absolute;top:26px;height:14px;border-radius:3px}
+.gauge .lab{position:absolute;top:44px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge .mark{position:absolute;top:18px;width:2px;height:30px;background:var(--ink)}
+.gauge .marklab{position:absolute;top:0;font-size:12px;font-weight:600;white-space:nowrap;transform:translateX(-50%)}
+.next{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:860px){.next{grid-template-columns:1fr}}
+details.pred{background:var(--surface);border:1px solid var(--grid);border-radius:10px;margin-bottom:8px}
+details.pred>summary{list-style:none;cursor:pointer;padding:12px 16px;display:grid;grid-template-columns:128px 1fr auto;gap:12px;align-items:center}
+details.pred>summary::-webkit-details-marker{display:none}
+details.pred[open]>summary{border-bottom:1px solid var(--grid)}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap;color:var(--ink)}
+.chip.leans_salp{background:var(--salp-bg);box-shadow:inset 0 0 0 1px var(--salp)}
+.chip.leans_market{background:var(--market-bg);box-shadow:inset 0 0 0 1px var(--market)}
+.chip.no_signal{background:var(--none-bg)}
+.ttl{font-weight:600}
+.due{font-size:13px;color:var(--ink2);white-space:nowrap}
+.body{padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media (max-width:860px){.body{grid-template-columns:1fr}details.pred>summary{grid-template-columns:1fr}}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px}
+.vs div{border-left:3px solid var(--none);padding:2px 0 2px 10px;font-size:13px}
+.vs .s{border-color:var(--salp)}.vs .m{border-color:var(--market)}
+.vs span{display:block;color:var(--ink2);font-size:12px}
+.lbl{font-size:12px;color:var(--ink2);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 3px}
+ul.ev{list-style:none;padding:0;margin:0}
+ul.ev li{font-size:13px;padding:6px 0;border-top:1px solid var(--grid)}
+ul.ev a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--axis);text-underline-offset:3px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font:11px -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;fill:var(--ink2)}
+.chart text.end{fill:var(--ink);font-weight:600}
+.tip{position:absolute;pointer-events:none;background:var(--surface);border:1px solid var(--axis);border-radius:6px;padding:6px 8px;font-size:12px;white-space:nowrap;display:none;box-shadow:0 2px 8px rgba(0,0,0,.12);z-index:2}
+.tip b{font-variant-numeric:tabular-nums}
+table.mini{border-collapse:collapse;font-size:13px;margin-top:8px;width:100%}
+table.mini td,table.mini th{padding:4px 8px 4px 0;text-align:left;border-top:1px solid var(--grid);font-variant-numeric:tabular-nums}
+table.mini th{color:var(--ink2);font-weight:500;border-top:0}
+footer{margin-top:36px;font-size:13px;color:var(--ink2)}
+footer code{font-size:12px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Three Years in One</h1>
+  <p class="sub">Situational Awareness LP told its investors in November 2026 that AI progress will triple in 2027 and that markets are pricing the opposite. This page tracks each of the letter's checkable predictions against public data and says which side the evidence favours.</p>
+  <div class="meta" id="meta"></div>
+
+  <div class="grid3" id="hero"></div>
+
+  <h2>Next to resolve</h2>
+  <div class="next" id="next"></div>
+
+  <div id="groups"></div>
+
+  <footer id="foot"></footer>
+</main>
+
+<script type="module">
+const $ = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const k in a) { if (k === "class") e.className = a[k]; else if (k === "text") e.textContent = a[k]; else e.setAttribute(k, a[k]); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
+const NS = "http://www.w3.org/2000/svg";
+const S = (t, a = {}, text) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (text != null) e.textContent = text; return e; };
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const D = s => new Date(s + "T00:00:00Z");
+const fmtDate = (s, o = { day: "numeric", month: "short", year: "numeric" }) => D(s).toLocaleDateString("en-GB", { ...o, timeZone: "UTC" });
+const pct = (x, d = 0) => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x * 100).toFixed(d) + "%";
+const STATUS = { leans_salp: "Leaning SALP", leans_market: "Leaning market", no_signal: "No signal yet", resolved_salp: "Resolved: SALP", resolved_market: "Resolved: market" };
+
+async function load() {
+  try { const m = await import("conductor"); const { data } = await m.artifact.data(); if (data) return data; } catch (e) {}
+  const [series, preds] = await Promise.all(["data/series.json", "data/predictions.json"].map(u => fetch(u).then(r => r.json())));
+  return { series, preds };
+}
+
+/* ---------- charts ---------- */
+function lineChart(host, { series, yfmt = v => v, step = false, markX = null, height = 210, width = 520, xfmtLong = false }) {
+  const W = width, H = height, m = { l: 44, r: width < 400 ? 124 : 112, t: 10, b: 26 };
+  const all = series.flatMap(s => s.points);
+  const x0 = Math.min(...all.map(p => +p.x)), x1 = Math.max(...all.map(p => +p.x));
+  let y0 = Math.min(...all.map(p => p.y)), y1 = Math.max(...all.map(p => p.y));
+  const pad = (y1 - y0) * 0.12 || 1; y0 -= pad; y1 += pad;
+  const sx = x => m.l + (x - x0) / (x1 - x0 || 1) * (W - m.l - m.r), sy = y => H - m.b - (y - y0) / (y1 - y0) * (H - m.t - m.b);
+  const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" });
+  for (let i = 0; i <= 3; i++) { const v = y0 + (y1 - y0) * i / 3, y = sy(v);
+    svg.append(S("line", { x1: m.l, x2: W - m.r, y1: y, y2: y, stroke: css("--grid"), "stroke-width": 1 }));
+    svg.append(S("text", { x: m.l - 6, y: y + 4, "text-anchor": "end" }, yfmt(v))); }
+  const long = xfmtLong || (x1 - x0) > 200 * 864e5;
+  const nt = W < 400 ? 2 : 3;
+  for (let i = 0; i <= nt; i++) { const t = x0 + (x1 - x0) * i / nt;
+    svg.append(S("text", { x: sx(t), y: H - 8, "text-anchor": i === 0 ? "start" : i === nt ? "end" : "middle" },
+      new Date(t).toLocaleDateString("en-GB", long ? { month: "short", year: "2-digit", timeZone: "UTC" } : { day: "numeric", month: "short", timeZone: "UTC" }))); }
+  if (markX) { const x = sx(+markX.x); svg.append(S("line", { x1: x, x2: x, y1: m.t, y2: H - m.b, stroke: css("--axis"), "stroke-dasharray": "3 3" })); svg.append(S("text", { x: x - 4, y: m.t + 10, "text-anchor": "end" }, markX.label)); }
+  const ends = [];
+  series.forEach(s => { let d = ""; s.points.forEach((p, i) => { const X = sx(+p.x), Y = sy(p.y); d += i === 0 ? `M${X},${Y}` : step ? `H${X}V${Y}` : `L${X},${Y}`; });
+    svg.append(S("path", { d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+    const last = s.points.at(-1); svg.append(S("circle", { cx: sx(+last.x), cy: sy(last.y), r: 4, fill: s.color, stroke: css("--surface"), "stroke-width": 2 }));
+    ends.push({ y: sy(last.y), text: `${s.name}  ${yfmt(last.y)}`, s }); });
+  ends.sort((a, b) => a.y - b.y); for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+  ends.forEach(e => svg.append(S("text", { x: W - m.r + 9, y: e.y + 4, class: "end" }, e.text)));
+  const cross = S("line", { y1: m.t, y2: H - m.b, stroke: css("--axis"), "stroke-width": 1, visibility: "hidden" }); svg.append(cross);
+  const hit = S("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent" }); svg.append(hit);
+  const tip = $("div", { class: "tip" }); host.append(svg, tip);
+  if (series.length > 1) host.append($("div", { class: "legend" }, series.map(s => $("span", {}, Object.assign($("i", { class: "dot" }), { style: `background:${s.color}` }), s.name))));
+  hit.addEventListener("pointermove", ev => { const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width * W, t = x0 + (px - m.l) / (W - m.l - m.r) * (x1 - x0);
+    const rows = series.map(s => { const before = s.points.filter(p => +p.x <= t); const p = step ? (before.at(-1) || s.points[0]) : s.points.reduce((a, b) => Math.abs(+b.x - t) < Math.abs(+a.x - t) ? b : a); return { s, p }; });
+    const X = sx(step ? t : +rows[0].p.x); cross.setAttribute("x1", X); cross.setAttribute("x2", X); cross.setAttribute("visibility", "visible");
+    tip.replaceChildren($("div", { class: "small", text: new Date(step ? t : +rows[0].p.x).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) }),
+      ...rows.map(({ s, p }) => $("div", {}, Object.assign($("i", { class: "dot" }), { style: `background:${s.color}` }), `${s.name}${p.label ? " · " + p.label : ""}: `, $("b", { text: yfmt(p.y) }))));
+    tip.style.display = "block"; const hr = host.getBoundingClientRect(); const left = (X / W) * r.width + 12; tip.style.left = Math.min(left, hr.width - tip.offsetWidth - 4) + "px"; tip.style.top = "8px"; });
+  hit.addEventListener("pointerleave", () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); });
+}
+
+function barChart(host, { bars, color, xlab }) {
+  const W = 520, H = 200, m = { l: 44, r: 16, t: 18, b: 30 }, bw = (W - m.l - m.r) / bars.length;
+  const sy = v => H - m.b - v * (H - m.t - m.b);
+  const svg = S("svg", { viewBox: `0 0 ${W} ${H}`, role: "img" });
+  [0, .25, .5, .75, 1].forEach(v => { svg.append(S("line", { x1: m.l, x2: W - m.r, y1: sy(v), y2: sy(v), stroke: v === 0 ? css("--axis") : css("--grid") })); svg.append(S("text", { x: m.l - 6, y: sy(v) + 4, "text-anchor": "end" }, Math.round(v * 100) + "%")); });
+  const tip = $("div", { class: "tip" });
+  bars.forEach((b, i) => { const w = Math.min(46, bw - 14), x = m.l + i * bw + (bw - w) / 2, y = sy(b.p), h = H - m.b - y;
+    const r = S("path", { d: `M${x},${H - m.b}V${y + 4}q0,-4 4,-4h${w - 8}q4,0 4,4V${H - m.b}Z`, fill: color }); svg.append(r);
+    svg.append(S("text", { x: x + w / 2, y: y - 5, "text-anchor": "middle", class: "end" }, Math.round(b.p * 100) + "%"));
+    svg.append(S("text", { x: x + w / 2, y: H - 10, "text-anchor": "middle" }, b.label));
+    r.addEventListener("pointermove", () => { tip.replaceChildren($("div", { class: "small", text: xlab + " " + b.label }), $("div", {}, "Market probability: ", $("b", { text: (b.p * 100).toFixed(1) + "%" }))); tip.style.display = "block"; tip.style.left = (x / W * 100) + "%"; tip.style.top = "0px"; });
+    r.addEventListener("pointerleave", () => tip.style.display = "none"); });
+  host.append(svg, tip);
+}
+
+/* ---------- derived series ---------- */
+function proxy(prices) { // equal-weighted index of the positions the letter names as held
+  const held = Object.values(prices.tickers).filter(t => t.group === "held" && t.series);
+  const dates = [...new Set(held.flatMap(t => t.series.map(p => p.date)))].sort();
+  return dates.map(d => ({ x: D(d), y: held.reduce((a, t) => a + (t.series.filter(p => p.date <= d).at(-1)?.idx ?? 100), 0) / held.length - 100 }));
+}
+const px = t => t.series.map(p => ({ x: D(p.date), y: p.idx - 100 }));
+
+/* ---------- render ---------- */
+const { series, preds } = await load();
+const P = preds.predictions, T = series.prices.tickers, colors = ["--salp", "--market", "--third"].map(css);
+document.getElementById("meta").textContent = `Letter dated ${fmtDate(preds.letter.date)} · Data fetched ${new Date(series.generated_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })} · Verdicts reviewed ${fmtDate(preds.verdicts_reviewed)} · ${preds.verdicts_note}`;
+
+// hero 1: tally
+const count = s => P.filter(p => p.status === s).length, nS = count("leans_salp"), nM = count("leans_market"), nN = count("no_signal"), nR = P.length - nS - nM - nN;
+const tally = $("div", { class: "tally" }); [[nS, "--salp"], [nM, "--market"], [nN, "--none"]].forEach(([n, c]) => { if (n) tally.append(Object.assign($("i"), { style: `flex:${n};background:var(${c})` })); });
+const dotSpan = (c, t) => $("span", {}, Object.assign($("i", { class: "dot" }), { style: `background:var(${c})` }), t);
+const c1 = $("div", { class: "card" }, $("h3", { text: "Scoreboard" }), $("div", { class: "big", text: `${nS} – ${nM}` }),
+  $("div", { class: "small", text: `SALP – market, among ${P.length} tracked predictions` }), tally,
+  $("div", { class: "legend" }, dotSpan("--salp", `Leaning SALP ${nS}`), dotSpan("--market", `Leaning market ${nM}`), dotSpan("--none", `No signal yet ${nN}`)),
+  $("p", { class: "small", style: "margin-top:10px", text: `${nR} of ${P.length} resolved. An accuracy score starts when the first prediction resolves, on 31 December 2026.` }));
+
+// hero 2: scenario gauge
+const e = series.eci, MAX = 6, pos = v => Math.min(v, MAX) / MAX * 100;
+const gauge = $("div", { class: "gauge" });
+preds.scenarios.forEach((s, i) => { const col = s.id === "market" ? "var(--market)" : s.id === "salp" ? "var(--salp)" : "var(--none-bg)";
+  gauge.append(Object.assign($("div", { class: "band", title: s.text }), { style: `left:calc(${pos(s.from)}% + 1px);width:calc(${pos(s.to) - pos(s.from)}% - 2px);background:${col}` }));
+  gauge.append(Object.assign($("div", { class: "lab", text: s.label }), { style: `left:${(pos(s.from) + pos(s.to)) / 2}%;top:${i % 2 ? 58 : 44}px` })); });
+gauge.append(Object.assign($("div", { class: "mark" }), { style: `left:${pos(e.multiplier_2026_ytd)}%` }), Object.assign($("div", { class: "marklab", text: `2026 so far: ${e.multiplier_2026_ytd.toFixed(1)}x` }), { style: `left:${Math.max(pos(e.multiplier_2026_ytd), 14)}%` }));
+const c2 = $("div", { class: "card" }, $("h3", { text: "Which 2027 are we heading into?" }), $("div", { class: "small", text: "Pace of AI progress, as a multiple of the 2024-25 pace" }), gauge,
+  $("p", { class: "small", style: "margin-top:22px", text: `The letter's five scenarios for 2027, on one scale. The marker is the only public reading so far: the frontier of Epoch's Capabilities Index gained ${e.ytd_2026_annualised_points.toFixed(1)} points a year in 2026, against ${e.baseline_points_per_year_2024_25.toFixed(1)} a year in 2024-25. The 2027 reading starts in January.` }));
+
+// hero 3: since the letter
+const prox = proxy(series.prices), c3chart = $("div", { class: "chart" });
+const fr = preds.letter.fund_reported;
+const c3 = $("div", { class: "card" }, $("h3", { text: "Since the letter" }), $("div", { class: "small", text: `Change since ${fmtDate(preds.letter.date, { day: "numeric", month: "short" })}, local currency` }), c3chart,
+  $("p", { class: "small", style: "margin-top:8px", text: "“Named holdings” is an equal-weighted mix of the five listed positions the letter says the fund holds. It is not the fund's return or its weights." }),
+  $("div", { class: "kv" }, $("span", { text: "Fund, Q3 2026 (net, as reported)" }), $("b", { text: pct(fr.q3_2026_net) }), $("span", { text: "Fund, 2026 to 30 Sep" }), $("b", { text: pct(fr.ytd_2026_net, 1) }), $("span", { text: "Fund, since launch" }), $("b", { text: pct(fr.since_launch_net, 0) })));
+document.getElementById("hero").append(c1, c2, c3);
+lineChart(c3chart, { series: [{ name: "Named holdings", color: colors[0], points: prox }, { name: "S&P 500", color: colors[1], points: px(T.SPY) }, { name: "Nvidia", color: colors[2], points: px(T.NVDA) }], yfmt: v => pct(v / 100), height: 200, width: 340 });
+
+// next to resolve
+const today = new Date().toISOString().slice(0, 10);
+[...P].filter(p => p.due >= today).sort((a, b) => a.due.localeCompare(b.due)).slice(0, 3).forEach(p =>
+  document.getElementById("next").append($("div", { class: "card" }, $("div", { class: "small", text: fmtDate(p.due) }), $("div", { class: "ttl", style: "margin:4px 0 8px", text: p.title }), $("span", { class: "chip " + p.status, text: STATUS[p.status] }))));
+
+// predictions
+function chartFor(p, host) {
+  const c = p.chart; if (!c) return host.append($("p", { class: "small", text: "No data series yet. This one is judged from disclosures and news." }));
+  const box = $("div", { class: "chart" }); host.append(box);
+  if (c === "eci") { const pts = e.frontier.filter(f => f.date >= "2024-01-01").map(f => ({ x: D(f.date), y: f.eci, label: f.model })); pts.push({ x: new Date(), y: pts.at(-1).y, label: pts.at(-1).label });
+    host.prepend($("h3", { text: "Frontier of the Epoch Capabilities Index" })); lineChart(box, { series: [{ name: "Best model", color: colors[0], points: pts }], step: true, yfmt: v => v.toFixed(0), markX: { x: D(preds.letter.date), label: "Letter" } });
+    host.append($("p", { class: "small", text: `Source: ${e.source}. 2024-25 pace: ${e.baseline_points_per_year_2024_25} points a year. 2026 so far: ${e.ytd_2026_annualised_points} a year (${e.multiplier_2026_ytd}x).` })); }
+  else if (c === "ant_ladder") { const a = series.polymarket.ant_fy2027_revenue_busd; host.prepend($("h3", { text: "Market odds that Anthropic's 2027 revenue is above each level" }));
+    barChart(box, { bars: a.ladder.map(l => ({ label: "$" + l.above + "B", p: l.p })), color: colors[1], xlab: "Above" });
+    host.append($("p", { class: "small", text: `Source: Polymarket, $${Math.round(a.volume_usd / 1000)}k traded. Implied median $${a.implied_median.toFixed(0)}B. The letter's view puts the outcome above the highest level shown.` })); }
+  else if (c === "h100") { const g = series.gpu_index; host.prepend($("h3", { text: "H100 rental price, US dollars per GPU-hour" }));
+    lineChart(box, { series: [{ name: "Open index", color: colors[0], points: g.h100.map(r => ({ x: D(r.date), y: r.index })) }], yfmt: v => "$" + v.toFixed(2), markX: { x: D(preds.letter.date), label: "Letter" } });
+    const tb = $("table", { class: "mini" }, $("tr", {}, $("th", { text: "Month" }), $("th", { text: "Market's expected Ornn H100 price" }), $("th", { text: "Traded" })));
+    series.polymarket.h100_rental_curve.filter(r => r.implied_median_usd_per_hour).forEach(r => tb.append($("tr", {}, $("td", { text: fmtDate(r.month + "-01", { month: "short", year: "numeric" }) }), $("td", { text: "$" + r.implied_median_usd_per_hour.toFixed(2) }), $("td", { text: "$" + (r.volume_usd / 1e6).toFixed(1) + "M" }))));
+    host.append(tb, $("p", { class: "small", style: "margin-top:8px", text: `Sources: ${g.source}; Polymarket markets that settle on the Ornn H100 index.` })); }
+  else if (c === "real_yield") { const r = series.real_yields; host.prepend($("h3", { text: "US 10-year real yield" }));
+    lineChart(box, { series: [{ name: "10-year", color: colors[0], points: r.series.map(d => ({ x: D(d.date), y: d.y10 })) }], yfmt: v => v.toFixed(2) + "%", markX: { x: D(preds.letter.date), label: "Letter" } });
+    host.append($("p", { class: "small", text: `Source: ${r.source}.` })); }
+  else if (c.startsWith("px:")) { const syms = c.slice(3).split(","); host.prepend($("h3", { text: "Share price change since the letter" }));
+    lineChart(box, { series: syms.map((s, i) => ({ name: T[s].name.replace(/ \(.*\)| Electronics| ETF/g, ""), color: colors[i], points: px(T[s]) })), yfmt: v => pct(v / 100) });
+    host.append($("p", { class: "small", text: `Source: ${series.prices.source}.` })); }
+}
+const groups = document.getElementById("groups");
+preds.groups.forEach(g => { const list = P.filter(p => p.group === g.id); if (!list.length) return; groups.append($("h2", { text: g.label }));
+  list.forEach(p => { const right = $("div"), left = $("div", {},
+      $("p", { text: p.claim }),
+      $("div", { class: "vs" }, $("div", { class: "s" }, $("span", { text: "SALP" }), p.salp), $("div", { class: "m" }, $("span", { text: "Market" }), p.market)),
+      $("div", { class: "lbl", text: `Verdict · ${STATUS[p.status]}${p.confidence !== "n/a" ? " · confidence " + p.confidence : ""}` }), $("p", { text: p.verdict }),
+      $("div", { class: "lbl", text: "How it is measured" }), $("p", { class: "small", text: p.measure }),
+      $("div", { class: "lbl", text: "What would change the verdict" }), $("p", { class: "small", text: p.changes_verdict }),
+      $("div", { class: "lbl", text: "Related articles and data" }),
+      p.evidence.length ? $("ul", { class: "ev" }, p.evidence.map(ev => $("li", {}, $("a", { href: ev.url, target: "_blank", rel: "noopener", text: ev.title }), $("div", { class: "small", text: `${ev.source} · ${fmtDate(ev.date)}` })))) : $("p", { class: "small", text: "None linked yet." }),
+      $("p", { class: "small", style: "margin-top:12px", text: `Letter, page${p.pages.length > 1 ? "s" : ""} ${p.pages.join(", ")}.` }));
+    const det = $("details", { class: "pred", id: p.id }, $("summary", {}, $("span", {}, $("span", { class: "chip " + p.status, text: STATUS[p.status] })), $("span", { class: "ttl", text: p.title }), $("span", { class: "due", text: "Check by " + fmtDate(p.due, { month: "short", year: "numeric" }) })), $("div", { class: "body" }, left, right));
+    let drawn = false; det.addEventListener("toggle", () => { if (det.open && !drawn) { drawn = true; chartFor(p, right); } });
+    groups.append(det); }); });
+if (location.hash) { const d = document.getElementById(location.hash.slice(1)); if (d) d.open = true; } else { const first = document.getElementById("labs-one-trillion"); if (first) first.open = true; }
+
+document.getElementById("foot").append(
+  $("p", { text: "How this page is made. Numbers come from public sources and are fetched by a script; verdicts are written by a person or proposed by an agent and reviewed before they change. All of it lives as plain files:" }),
+  $("p", {}, $("code", { text: "data/series.json" }), " (fetched numbers) · ", $("code", { text: "data/predictions.json" }), " (claims, verdicts, linked articles) · ", $("code", { text: "pipeline/fetch.py" }), " (the fetch script)"),
+  $("p", { text: "The letter is quoted by page number only. Nothing here is investment advice." }));
+</script>
+</body>
+</html>
