@@ -6,6 +6,7 @@
 <meta name="conductor-theme" content="none">
 <meta name="conductor-embed-aspect" content="4:3">
 <title>Three Years in One</title>
+<script defer src="/_vercel/insights/script.js"></script>
 <style>
 :root{
   color-scheme: light dark;
@@ -225,6 +226,10 @@ function chartFor(p, host) {
   else if (c === "real_yield") { const r = series.real_yields; host.prepend($("h3", { text: "US 10-year real yield" }));
     lineChart(box, { series: [{ name: "10-year", color: colors[0], points: r.series.map(d => ({ x: D(d.date), y: d.y10 })) }], yfmt: v => v.toFixed(2) + "%", markX: { x: D(preds.letter.date), label: "Letter" } });
     host.append($("p", { class: "small", text: `Source: ${r.source}.` })); }
+  else if (c === "capex") { const k = series.capex; if (!k || k.error) return host.append($("p", { class: "small", text: "Capex data is not available right now." }));
+    host.prepend($("h3", { text: "Quarterly capital spending: Microsoft, Alphabet, Amazon, Meta" }));
+    lineChart(box, { series: [{ name: "Combined", color: colors[0], points: k.series.map(r => ({ x: D(r.quarter_end), y: r.total_busd })) }], yfmt: v => "$" + v.toFixed(0) + "B", xfmtLong: true });
+    host.append($("p", { class: "small", text: `Source: ${k.source}. Latest quarter $${k.latest.total_busd}B, ${pct(k.yoy_growth)} on a year earlier.` })); }
   else if (c.startsWith("px:")) { const syms = c.slice(3).split(","); host.prepend($("h3", { text: "Share price change since the letter" }));
     lineChart(box, { series: syms.map((s, i) => ({ name: T[s].name.replace(/ \(.*\)| Electronics| ETF/g, ""), color: colors[i], points: px(T[s]) })), yfmt: v => pct(v / 100) });
     host.append($("p", { class: "small", text: `Source: ${series.prices.source}.` })); }
