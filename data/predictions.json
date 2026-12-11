@@ -265,7 +265,7 @@
       "due": "2027-11-24",
       "status": "leans_salp",
       "confidence": "low",
-      "verdict": "Anthropic's shares are up 46% since the letter's date. That is twelve trading days, before the lock-up expiry, so it is a weak reading.",
+      "verdict": "Anthropic's shares are up 45% since the letter's date (US$81.91 on 24 November to US$118.64 on 11 December). That is twelve trading days, before the lock-up release on 15 December, so it is a weak reading.",
       "measure": "Anthropic's share price and its multiple of consensus revenue.",
       "changes_verdict": "The price after the lock-up expiry and after Q4 results.",
       "chart": "px:ANT",
