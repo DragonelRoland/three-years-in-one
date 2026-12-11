@@ -12,15 +12,16 @@ This run must stay small. Count as you go and stop when a limit is reached, even
 
 - At most 20 web searches in total.
 - At most 8 web pages opened in total.
-- Do not read `index.html`. Do not run `pipeline/fetch.py`; the numbers in `data/series.json` are already fresh.
+- Do not read `index.html` or `data/series.json`. Do not run `pipeline/fetch.py`; the numbers are already fresh.
+- If a page fails to open because its host is blocked, do not retry it and do not try a second blocked host. Work from search results for the rest of the run.
 - No sub-agents. No exploring the repository beyond the files named here.
 
 ## Steps
 
-1. Read `data/predictions.json` and `data/series.json`.
+1. Read `data/predictions.json`, then run `python3 pipeline/summary.py`. It prints the latest numbers from `data/series.json` in about 40 lines.
 2. Pick the predictions worth checking this week, in this order, until the budget is spent:
    1. any whose `due` date is within 45 days or has passed;
-   2. any whose numbers in `data/series.json` moved enough to meet its own `changes_verdict` condition;
+   2. any whose numbers in the summary moved enough to meet its own `changes_verdict` condition;
    3. the rest, one search each, most recent `due` first.
 3. For each picked prediction, search for news from the past seven days that bears on it. Prefer primary sources: company filings and earnings releases, lab announcements, regulators, Epoch, Polymarket. Skip opinion pieces that add no fact.
 4. Edit `data/predictions.json`:
@@ -35,6 +36,7 @@ This run must stay small. Count as you go and stop when a limit is reached, even
 6. Check your work: `python3 -c "import json; json.load(open('data/predictions.json'))"` must pass, and the file must still hold 17 predictions.
 7. If nothing changed (no new evidence, no verdict text, no status), make no commit and no pull request. Reply "No changes this week" and stop.
 8. Otherwise commit both files to a new branch `weekly-review/YYYY-MM-DD`, push it, and open one pull request against `main` titled `Weekly review YYYY-MM-DD`. Put the text of the review note in the pull request description. Do not merge it.
+9. You are finished once the pull request is open. If you are woken afterwards by notifications about it (checks, bot comments, deploy previews), reply "Done" and make no tool calls.
 
 ## Judgement rules
 
