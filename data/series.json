@@ -3740,5 +3740,34 @@
    "Meta": 33.9
   },
   "yoy_growth": 1.075
+ },
+ "facts": {
+  "eci_2026_pace": "1.0x",
+  "eci_top_model": "GPT-6.3 Astra",
+  "eci_top_date": "11 December",
+  "ant_move": "up 89%",
+  "ant_price": "155.07",
+  "ant_date": "18 December",
+  "ant_2027_median": "$147B",
+  "ant_2027_p180": "28%",
+  "ant_q1_median": "$26B",
+  "ant_q1_annualised": "$105B",
+  "h100_list_move": "flat",
+  "h100_rent_move": "up 8%",
+  "h200_rent_move": "up 4%",
+  "b200_rent_move": "up 19%",
+  "h100_pm_first": "$2.77",
+  "h100_pm_first_month": "December 2026",
+  "h100_pm_last": "$2.66",
+  "h100_pm_last_month": "September 2027",
+  "kioxia_move": "up 20%",
+  "hynix_move": "up 6%",
+  "samsung_move": "down 6%",
+  "nvda_move": "down 9%",
+  "capex_latest": "$201.9B",
+  "capex_quarter": "third quarter of 2026",
+  "capex_yoy": "108% more than",
+  "real_10y": "2.84%",
+  "real_10y_at_letter": "2.79%"
  }
 }

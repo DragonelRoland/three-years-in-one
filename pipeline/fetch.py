@@ -275,6 +275,70 @@ def capex():
             "yoy_growth": round(latest["total_busd"] / year_ago["total_busd"] - 1, 3) if year_ago else None}
 
 
+# ---------- Facts: the numbers that verdict texts quote ----------
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+          "November", "December"]
+
+
+def _move(x):
+    r = round(x * 100)
+    return "flat" if r == 0 else f"{'up' if r > 0 else 'down'} {abs(r)}%"
+
+
+def _day(iso):
+    d = date.fromisoformat(iso[:10])
+    return f"{d.day} {MONTHS[d.month - 1]}" + ("" if d.year == date.today().year else f" {d.year}")
+
+
+def facts(r):
+    """Short formatted values, keyed by name. A verdict in data/predictions.json quotes one as {name}
+    and the page fills it in, so the numbers in verdict texts are never older than the data."""
+    t = r["prices"]["tickers"]
+    pm, uc = r["polymarket"], r["uc_index"]["indexes"]
+    curve = [c for c in pm["h100_rental_curve"] if c.get("implied_median_usd_per_hour")]
+    month = lambda m: f"{MONTHS[int(m[5:7]) - 1]} {m[:4]}"
+    top = max(r["eci"]["frontier"], key=lambda f: f["eci"])
+    q = r["capex"]["latest"]["quarter_end"]
+    yoy = r["capex"]["yoy_growth"]
+    g = r["gpu_index"]
+    makers = {
+        "eci_2026_pace": lambda: f"{r['eci']['multiplier_2026_ytd']:.1f}x",
+        "eci_top_model": lambda: top["model"],
+        "eci_top_date": lambda: _day(top["date"]),
+        "ant_move": lambda: _move(t["ANT"]["return_since_letter"]),
+        "ant_price": lambda: f"{t['ANT']['latest_close']:.2f}",
+        "ant_date": lambda: _day(t["ANT"]["latest_date"]),
+        "ant_2027_median": lambda: f"${pm['ant_fy2027_revenue_busd']['implied_median']:.0f}B",
+        "ant_2027_p180": lambda: f"{next(l['p'] for l in pm['ant_fy2027_revenue_busd']['ladder'] if l['above'] == 180):.0%}",
+        "ant_q1_median": lambda: f"${pm['ant_q1_2027_revenue_busd']['implied_median']:.0f}B",
+        "ant_q1_annualised": lambda: f"${pm['ant_q1_2027_revenue_busd']['implied_median'] * 4:.0f}B",
+        "h100_list_move": lambda: _move(g["latest"]["index"] / g["at_letter"]["index"] - 1),
+        "h100_rent_move": lambda: _move(uc["h100"]["change_since_letter"]),
+        "h200_rent_move": lambda: _move(uc["h200"]["change_since_letter"]),
+        "b200_rent_move": lambda: _move(uc["b200"]["change_since_letter"]),
+        "h100_pm_first": lambda: f"${curve[0]['implied_median_usd_per_hour']:.2f}",
+        "h100_pm_first_month": lambda: month(curve[0]["month"]),
+        "h100_pm_last": lambda: f"${curve[-1]['implied_median_usd_per_hour']:.2f}",
+        "h100_pm_last_month": lambda: month(curve[-1]["month"]),
+        "kioxia_move": lambda: _move(t["285A.T"]["return_since_letter"]),
+        "hynix_move": lambda: _move(t["000660.KS"]["return_since_letter"]),
+        "samsung_move": lambda: _move(t["005930.KS"]["return_since_letter"]),
+        "nvda_move": lambda: _move(t["NVDA"]["return_since_letter"]),
+        "capex_latest": lambda: f"${r['capex']['latest']['total_busd']}B",
+        "capex_quarter": lambda: f"{['first', 'second', 'third', 'fourth'][(int(q[5:7]) - 1) // 3]} quarter of {q[:4]}",
+        "capex_yoy": lambda: f"{abs(yoy):.0%} {'more' if yoy >= 0 else 'less'} than",
+        "real_10y": lambda: f"{r['real_yields']['latest']['y10']:.2f}%",
+        "real_10y_at_letter": lambda: f"{r['real_yields']['at_letter']['y10']:.2f}%",
+    }
+    out = {}
+    for name, make in makers.items():
+        try:
+            out[name] = make()
+        except Exception:  # noqa: BLE001  one missing input must not blank the others
+            out[name] = "n/a"
+    return out
+
+
 def main():
     result = {"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "letter_date": LETTER_DATE}
     previous = json.loads(OUT.read_text()) if OUT.exists() else {}
@@ -291,6 +355,11 @@ def main():
             else:
                 result[name] = {"error": f"{type(e).__name__}: {e}"}
             print(f"FAIL  {name}: {e}", file=sys.stderr)
+    try:
+        result["facts"] = facts(result)
+    except Exception as e:  # noqa: BLE001
+        result["facts"] = previous.get("facts", {})
+        print(f"FAIL  facts: {e}", file=sys.stderr)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(result, indent=1))
     print(f"wrote {OUT} ({OUT.stat().st_size} bytes)", file=sys.stderr)

@@ -4,6 +4,7 @@ The weekly review reads this instead of the full file, which is mostly
 chart history.
 """
 import json
+import re
 import pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -79,6 +80,15 @@ def main():
         for row in (c.get("series") or [])[-5:]:
             print(f"  {json.dumps(row)}")
         print(f"  latest: {json.dumps(c.get('latest'))}  yoy_growth: {json.dumps(c.get('yoy_growth'))}")
+
+    f = s.get("facts") or {}
+    if f:
+        print("\nPlaceholders for verdict texts (write {name}; the page fills in the value)")
+        for k, v in f.items():
+            print(f"  {{{k}}}: {v}")
+        text = (ROOT / "data" / "predictions.json").read_text(encoding="utf-8")
+        for name in sorted(set(re.findall(r"\{(\w+)\}", text)) - set(f)):
+            print(f"WARNING: predictions.json uses {{{name}}}, which is not a known placeholder")
 
 
 if __name__ == "__main__":

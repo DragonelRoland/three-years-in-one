@@ -22,6 +22,7 @@ python3 -m http.server 8000      # then open http://localhost:8000
 
 - Numbers come only from public sources, each named next to its chart.
 - A verdict changes only through a commit to `data/predictions.json`, so every change has a date and a diff.
+- Verdict texts quote fetched numbers as placeholders such as `{ant_move}`. The page fills them from `facts` in `data/series.json`, so the wording changes only through a commit while its numbers follow the daily data.
 - The letter is cited by page number. It is not hosted here.
 - Verdicts are one reader's judgement. Nothing here is investment advice.
 

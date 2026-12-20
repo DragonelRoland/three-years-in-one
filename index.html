@@ -101,6 +101,8 @@ const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).
 const D = s => new Date(s + "T00:00:00Z");
 const fmtDate = (s, o = { day: "numeric", month: "short", year: "numeric" }) => D(s).toLocaleDateString("en-GB", { ...o, timeZone: "UTC" });
 const pct = (x, d = 0) => (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x * 100).toFixed(d) + "%";
+let FACTS = {};
+const fill = t => t.replace(/\{(\w+)\}/g, (m, k) => FACTS[k] ?? "n/a");   // verdict texts quote fetched numbers as {name}
 const STATUS = { leans_salp: "Leaning SALP", leans_market: "Leaning market", no_signal: "No signal yet", resolved_salp: "Resolved: SALP", resolved_market: "Resolved: market" };
 
 async function load() {
@@ -172,6 +174,7 @@ const px = t => t.series.map(p => ({ x: D(p.date), y: p.idx - 100 }));
 
 /* ---------- render ---------- */
 const { series, preds } = await load();
+FACTS = series.facts || {};
 const P = preds.predictions, T = series.prices.tickers, colors = ["--salp", "--market", "--third"].map(css);
 document.getElementById("meta").textContent = `Letter dated ${fmtDate(preds.letter.date)} · Data fetched ${new Date(series.generated_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })} · Verdicts reviewed ${fmtDate(preds.verdicts_reviewed)} · ${preds.verdicts_note}`;
 
@@ -246,7 +249,7 @@ preds.groups.forEach(g => { const list = P.filter(p => p.group === g.id); if (!l
   list.forEach(p => { const right = $("div"), left = $("div", {},
       $("p", { text: p.claim }),
       $("div", { class: "vs" }, $("div", { class: "s" }, $("span", { text: "SALP" }), p.salp), $("div", { class: "m" }, $("span", { text: "Market" }), p.market)),
-      $("div", { class: "lbl", text: `Verdict · ${STATUS[p.status]}${p.confidence !== "n/a" ? " · confidence " + p.confidence : ""}` }), $("p", { text: p.verdict }),
+      $("div", { class: "lbl", text: `Verdict · ${STATUS[p.status]}${p.confidence !== "n/a" ? " · confidence " + p.confidence : ""}` }), $("p", { text: fill(p.verdict) }),
       $("div", { class: "lbl", text: "How it is measured" }), $("p", { class: "small", text: p.measure }),
       $("div", { class: "lbl", text: "What would change the verdict" }), $("p", { class: "small", text: p.changes_verdict }),
       $("div", { class: "lbl", text: "Related articles and data" }),
