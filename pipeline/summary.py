@@ -16,7 +16,7 @@ def pct(x):
 def main():
     s = json.loads((ROOT / "data" / "series.json").read_text(encoding="utf-8"))
     print(f"generated_at: {s.get('generated_at')}   letter_date: {s.get('letter_date')}")
-    for key in ("eci", "real_yields", "prices", "polymarket", "gpu_index", "capex"):
+    for key in ("eci", "real_yields", "prices", "polymarket", "gpu_index", "uc_index", "capex"):
         stale = (s.get(key) or {}).get("stale_since")
         if stale:
             print(f"WARNING: {key} is stale since {stale}")
@@ -64,6 +64,14 @@ def main():
         print("\nH100 rental, USD per GPU-hour")
         for label in ("at_letter", "latest"):
             print(f"  {label}: {json.dumps(g.get(label))}")
+
+    u = (s.get("uc_index") or {}).get("indexes") or {}
+    if u:
+        print("\nGPU rentable-now price, USD per GPU-hour, 7-day average (United Compute)")
+        for v in u.values():
+            base, last = v.get("at_letter") or {}, v.get("latest") or {}
+            print(f"  {v.get('name')}: {base.get('avg7')} ({base.get('date')}) -> {last.get('avg7')} ({last.get('date')})  "
+                  f"{pct(v.get('change_since_letter'))}  clouds with one to rent: {v.get('clouds_rentable')}, sold out: {v.get('clouds_sold_out')}")
 
     c = s.get("capex") or {}
     if c:
