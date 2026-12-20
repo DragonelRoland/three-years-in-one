@@ -7,7 +7,7 @@ This repository is the database. The site is one static page that reads two file
 | File | What it holds | Who changes it |
 |---|---|---|
 | `data/predictions.json` | The 17 tracked predictions: claim, the letter's number, the market's number, verdict, linked articles | A person, or an agent through a pull request |
-| `data/series.json` | Fetched numbers: Epoch Capabilities Index, US real yields, share prices, Polymarket odds, GPU rental prices | `pipeline/fetch.py`, daily |
+| `data/series.json` | Fetched numbers: Epoch Capabilities Index, US real yields, share prices, Polymarket odds, GPU rental prices (price lists, and rentable-now prices from the United Compute GPU Price Index, CC BY 4.0) | `pipeline/fetch.py`, daily |
 | `pipeline/fetch.py` | The fetch script. Python standard library only, no API keys | |
 | `index.html` | The page | |
 

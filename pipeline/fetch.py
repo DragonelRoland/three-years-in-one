@@ -190,6 +190,46 @@ def gpu_index():
             "h100": rows, "at_letter": at_letter[-1] if at_letter else None, "latest": rows[-1]}
 
 
+# ---------- United Compute: what a GPU can be rented for right now ----------
+UC_INDEXES = {"h100": "H100", "h200": "H200", "b200": "B200"}
+
+
+def uc_index():
+    """Median across clouds of each cloud's cheapest rentable on-demand price for one GPU.
+
+    The daily value jumps as clouds sell out and restock, so the site plots avg7: the mean
+    of the daily closes over the trailing seven days. Earlier days are kept from the last
+    run in case the source shortens its history.
+    """
+    j = json.loads(get("https://unitedcompute.ai/api/v1/index?history=daily"))
+    old = (json.loads(OUT.read_text()).get("uc_index") or {}).get("indexes", {}) if OUT.exists() else {}
+    out = {}
+    for ix in j["indexes"]:
+        if ix["index"] not in UC_INDEXES:
+            continue
+        by_date = {r["date"]: r for r in (old.get(ix["index"]) or {}).get("daily", [])}
+        for r in ix.get("daily") or []:
+            by_date[r["date"]] = {"date": r["date"], "close": r["close"], "clouds": r.get("clouds")}
+        rows = [by_date[d] for d in sorted(by_date)]
+        for r in rows:
+            since = (date.fromisoformat(r["date"]) - timedelta(days=6)).isoformat()
+            window = [x["close"] for x in rows if since <= x["date"] <= r["date"]]
+            r["avg7"] = round(sum(window) / len(window), 3)
+        at_letter = [r for r in rows if r["date"] <= LETTER_DATE]
+        base = at_letter[-1] if at_letter else None
+        out[ix["index"]] = {
+            "name": UC_INDEXES[ix["index"]], "daily": rows, "at_letter": base, "latest": rows[-1],
+            "change_since_letter": round(rows[-1]["avg7"] / base["avg7"] - 1, 4) if base else None,
+            "clouds_rentable": ix.get("clouds"),
+            "clouds_sold_out": sum(1 for x in ix.get("excluded") or [] if x.get("reason") == "Sold out"),
+        }
+    if "h100" not in out:
+        raise RuntimeError("no H100 index in the response")
+    return {"source": "United Compute GPU Price Index (CC BY 4.0): median across clouds of the cheapest "
+                      "rentable on-demand price for one GPU, USD per GPU-hour",
+            "source_url": "https://unitedcompute.ai/gpu-price-index", "indexes": out}
+
+
 # ---------- Hyperscaler capital expenditure (SEC EDGAR XBRL) ----------
 CAPEX = {  # company: (CIK, XBRL concept for purchases of property and equipment)
     "Microsoft": ("0000789019", "PaymentsToAcquirePropertyPlantAndEquipment"),
@@ -239,7 +279,7 @@ def main():
     result = {"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "letter_date": LETTER_DATE}
     previous = json.loads(OUT.read_text()) if OUT.exists() else {}
     for name, fn in [("eci", eci), ("real_yields", real_yields), ("prices", prices),
-                     ("polymarket", polymarket), ("gpu_index", gpu_index), ("capex", capex)]:
+                     ("polymarket", polymarket), ("gpu_index", gpu_index), ("uc_index", uc_index), ("capex", capex)]:
         try:
             result[name] = fn()
             print(f"ok    {name}", file=sys.stderr)

@@ -218,11 +218,18 @@ function chartFor(p, host) {
   else if (c === "ant_ladder") { const a = series.polymarket.ant_fy2027_revenue_busd; host.prepend($("h3", { text: "Market odds that Anthropic's 2027 revenue is above each level" }));
     barChart(box, { bars: a.ladder.map(l => ({ label: "$" + l.above + "B", p: l.p })), color: colors[1], xlab: "Above" });
     host.append($("p", { class: "small", text: `Source: Polymarket, $${Math.round(a.volume_usd / 1000)}k traded. Implied median $${a.implied_median.toFixed(0)}B. The letter's view puts the outcome above the highest level shown.` })); }
-  else if (c === "h100") { const g = series.gpu_index; host.prepend($("h3", { text: "H100 rental price, US dollars per GPU-hour" }));
-    lineChart(box, { series: [{ name: "Open index", color: colors[0], points: g.h100.map(r => ({ x: D(r.date), y: r.index })) }], yfmt: v => "$" + v.toFixed(2), markX: { x: D(preds.letter.date), label: "Letter" } });
-    const tb = $("table", { class: "mini" }, $("tr", {}, $("th", { text: "Month" }), $("th", { text: "Market's expected Ornn H100 price" }), $("th", { text: "Traded" })));
+  else if (c === "h100") { const g = series.gpu_index, uc = series.uc_index && !series.uc_index.error ? series.uc_index.indexes : null, mark = { x: D(preds.letter.date), label: "Letter" };
+    host.prepend($("h3", { text: "H100 rental price, US dollars per GPU-hour" }));
+    const lines = [{ name: "Price lists", color: colors[0], points: g.h100.map(r => ({ x: D(r.date), y: r.index })) }];
+    if (uc) lines.push({ name: "Rentable now", color: colors[1], points: uc.h100.daily.map(r => ({ x: D(r.date), y: r.avg7 })) });
+    lineChart(box, { series: lines, yfmt: v => "$" + v.toFixed(2), markX: mark });
+    if (uc) { const h = uc.h100, list = Object.values(uc).filter(v => v.at_letter);
+      host.append($("p", { class: "small", text: `Rentable now is the median across clouds of the cheapest H100 that can be rented at that moment, as a 7-day average: ${pct(h.change_since_letter)} since the letter. ${h.clouds_rentable} clouds have one to rent today and ${h.clouds_sold_out} more are sold out. Price lists are advertised prices and rarely move.` }));
+      const box2 = $("div", { class: "chart" }); host.append($("h3", { style: "margin-top:18px", text: "Rentable-now price since the letter, by chip" }), box2);
+      lineChart(box2, { series: list.map((v, k) => ({ name: v.name, color: colors[k], points: v.daily.filter(r => r.date >= v.at_letter.date).map(r => ({ x: D(r.date), y: (r.avg7 / v.at_letter.avg7 - 1) * 100 })) })), yfmt: v => pct(v / 100) }); }
+    const tb = $("table", { class: "mini", style: "margin-top:14px" }, $("tr", {}, $("th", { text: "Month" }), $("th", { text: "Market's expected Ornn H100 price" }), $("th", { text: "Traded" })));
     series.polymarket.h100_rental_curve.filter(r => r.implied_median_usd_per_hour).forEach(r => tb.append($("tr", {}, $("td", { text: fmtDate(r.month + "-01", { month: "short", year: "numeric" }) }), $("td", { text: "$" + r.implied_median_usd_per_hour.toFixed(2) }), $("td", { text: "$" + (r.volume_usd / 1e6).toFixed(1) + "M" }))));
-    host.append(tb, $("p", { class: "small", style: "margin-top:8px", text: `Sources: ${g.source}; Polymarket markets that settle on the Ornn H100 index.` })); }
+    host.append(tb, $("p", { class: "small", style: "margin-top:8px" }, `Sources: ${g.source}; `, uc ? $("a", { href: "https://unitedcompute.ai/gpu-price-index", target: "_blank", rel: "noopener", style: "color:inherit", text: "United Compute GPU Price Index" }) : null, uc ? " (CC BY 4.0); " : null, "Polymarket markets that settle on the Ornn H100 index.")); }
   else if (c === "real_yield") { const r = series.real_yields; host.prepend($("h3", { text: "US 10-year real yield" }));
     lineChart(box, { series: [{ name: "10-year", color: colors[0], points: r.series.map(d => ({ x: D(d.date), y: d.y10 })) }], yfmt: v => v.toFixed(2) + "%", markX: { x: D(preds.letter.date), label: "Letter" } });
     host.append($("p", { class: "small", text: `Source: ${r.source}.` })); }
