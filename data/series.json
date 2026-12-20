@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-20T21:34:19+00:00",
+ "generated_at": "2026-12-20T21:57:59+00:00",
  "letter_date": "2026-11-24",
  "eci": {
   "source": "Epoch AI, Epoch Capabilities Index (CC BY 4.0)",
@@ -2176,18 +2176,18 @@
     },
     {
      "above": 27.0,
-     "p": 0.385
+     "p": 0.39
     },
     {
      "above": 29.0,
-     "p": 0.205
+     "p": 0.21
     },
     {
      "above": 33.0,
      "p": 0.08
     }
    ],
-   "implied_median": 26.23
+   "implied_median": 26.25
   },
   "h100_rental_curve": [
    {
@@ -2204,15 +2204,15 @@
      },
      {
       "above": 2.6,
-      "p": 0.9865
+      "p": 0.986
      },
      {
       "above": 2.7,
-      "p": 0.868
+      "p": 0.8745
      },
      {
       "above": 2.8,
-      "p": 0.375
+      "p": 0.355
      },
      {
       "above": 2.9,
@@ -2232,11 +2232,11 @@
      },
      {
       "above": 3.3,
-      "p": 0.004
+      "p": 0.0045
      },
      {
       "above": 3.4,
-      "p": 0.005
+      "p": 0.0055
      },
      {
       "above": 3.5,
@@ -2244,11 +2244,11 @@
      }
     ],
     "url": "https://polymarket.com/event/h100-average-rental-price-in-december-2026",
-    "volume_usd": 4776443
+    "volume_usd": 4776830
    },
    {
     "month": "2027-01",
-    "implied_median_usd_per_hour": 2.7,
+    "implied_median_usd_per_hour": 2.69,
     "ladder": [
      {
       "above": 1.5,
@@ -2256,7 +2256,7 @@
      },
      {
       "above": 2.1,
-      "p": 0.939
+      "p": 0.947
      },
      {
       "above": 2.3,
@@ -2264,7 +2264,7 @@
      },
      {
       "above": 2.4,
-      "p": 0.835
+      "p": 0.845
      },
      {
       "above": 2.5,
@@ -2276,7 +2276,7 @@
      },
      {
       "above": 2.7,
-      "p": 0.495
+      "p": 0.485
      },
      {
       "above": 2.8,
@@ -2296,7 +2296,7 @@
      },
      {
       "above": 3.2,
-      "p": 0.09
+      "p": 0.095
      },
      {
       "above": 3.3,
@@ -2308,15 +2308,15 @@
      },
      {
       "above": 3.5,
-      "p": 0.035
+      "p": 0.0345
      },
      {
       "above": 3.6,
-      "p": 0.0295
+      "p": 0.028
      },
      {
       "above": 3.7,
-      "p": 0.0305
+      "p": 0.029
      },
      {
       "above": 3.9,
@@ -2328,7 +2328,7 @@
      }
     ],
     "url": "https://polymarket.com/event/h100-average-rental-price-in-january-2027",
-    "volume_usd": 4866870
+    "volume_usd": 4868265
    },
    {
     "month": "2027-02",
@@ -2336,7 +2336,7 @@
     "ladder": [
      {
       "above": 1.4,
-      "p": 0.978
+      "p": 0.9845
      },
      {
       "above": 1.8,
@@ -2352,7 +2352,7 @@
      },
      {
       "above": 2.6,
-      "p": 0.57
+      "p": 0.565
      },
      {
       "above": 2.8,
@@ -2360,39 +2360,39 @@
      },
      {
       "above": 3.0,
-      "p": 0.265
+      "p": 0.26
      },
      {
       "above": 3.2,
-      "p": 0.155
+      "p": 0.145
      },
      {
       "above": 3.4,
-      "p": 0.115
+      "p": 0.105
      },
      {
       "above": 3.6,
-      "p": 0.085
+      "p": 0.07
      },
      {
       "above": 3.8,
-      "p": 0.055
+      "p": 0.05
      },
      {
       "above": 4.2,
-      "p": 0.055
+      "p": 0.045
      },
      {
       "above": 4.6,
-      "p": 0.0335
+      "p": 0.0245
      },
      {
       "above": 5.6,
-      "p": 0.0205
+      "p": 0.017
      }
     ],
     "url": "https://polymarket.com/event/h100-average-rental-price-in-february-2027",
-    "volume_usd": 1704923
+    "volume_usd": 1705200
    },
    {
     "month": "2027-03",
@@ -2400,15 +2400,15 @@
     "ladder": [
      {
       "above": 1.4,
-      "p": 0.9665
+      "p": 0.9745
      },
      {
       "above": 1.6,
-      "p": 0.9475
+      "p": 0.9555
      },
      {
       "above": 2.0,
-      "p": 0.865
+      "p": 0.885
      },
      {
       "above": 2.2,
@@ -2440,23 +2440,23 @@
      },
      {
       "above": 3.6,
-      "p": 0.145
+      "p": 0.115
      },
      {
       "above": 3.8,
-      "p": 0.105
+      "p": 0.095
      },
      {
       "above": 4.0,
-      "p": 0.085
+      "p": 0.07
      },
      {
       "above": 4.4,
-      "p": 0.065
+      "p": 0.05
      },
      {
       "above": 5.6,
-      "p": 0.025
+      "p": 0.02
      }
     ],
     "url": "https://polymarket.com/event/h100-average-rental-price-in-march-2027",
@@ -2464,7 +2464,7 @@
    },
    {
     "month": "2027-09",
-    "implied_median_usd_per_hour": 2.66,
+    "implied_median_usd_per_hour": 2.64,
     "ladder": [
      {
       "above": 0.6,
@@ -2472,7 +2472,7 @@
      },
      {
       "above": 1.2,
-      "p": 0.885
+      "p": 0.92
      },
      {
       "above": 1.6,
@@ -2480,27 +2480,27 @@
      },
      {
       "above": 1.8,
-      "p": 0.765
+      "p": 0.75
      },
      {
       "above": 2.0,
-      "p": 0.725
+      "p": 0.69
      },
      {
       "above": 2.2,
-      "p": 0.665
+      "p": 0.625
      },
      {
       "above": 2.4,
-      "p": 0.605
+      "p": 0.57
      },
      {
       "above": 2.6,
-      "p": 0.525
+      "p": 0.505
      },
      {
       "above": 2.8,
-      "p": 0.445
+      "p": 0.48
      },
      {
       "above": 3.0,
@@ -2508,51 +2508,51 @@
      },
      {
       "above": 3.2,
-      "p": 0.365
+      "p": 0.375
      },
      {
       "above": 3.4,
-      "p": 0.315
-     },
-     {
-      "above": 3.6,
       "p": 0.275
      },
      {
+      "above": 3.6,
+      "p": 0.255
+     },
+     {
       "above": 3.8,
-      "p": 0.245
+      "p": 0.185
      },
      {
       "above": 4.0,
-      "p": 0.215
+      "p": 0.175
      },
      {
       "above": 4.2,
-      "p": 0.195
+      "p": 0.16
      },
      {
       "above": 4.6,
-      "p": 0.165
-     },
-     {
-      "above": 5.0,
-      "p": 0.145
-     },
-     {
-      "above": 5.4,
-      "p": 0.125
-     },
-     {
-      "above": 5.8,
       "p": 0.115
      },
      {
-      "above": 6.2,
+      "above": 5.0,
+      "p": 0.105
+     },
+     {
+      "above": 5.4,
+      "p": 0.09
+     },
+     {
+      "above": 5.8,
       "p": 0.085
      },
      {
+      "above": 6.2,
+      "p": 0.075
+     },
+     {
       "above": 7.4,
-      "p": 0.065
+      "p": 0.04
      }
     ],
     "url": "https://polymarket.com/event/h100-average-rental-price-in-september-2027",
@@ -3171,9 +3171,9 @@
      },
      {
       "date": "2026-12-20",
-      "close": 3.99,
-      "clouds": 17,
-      "avg7": 3.76
+      "close": 4.14,
+      "clouds": 16,
+      "avg7": 3.782
      }
     ],
     "at_letter": {
@@ -3184,13 +3184,13 @@
     },
     "latest": {
      "date": "2026-12-20",
-     "close": 3.99,
-     "clouds": 17,
-     "avg7": 3.76
+     "close": 4.14,
+     "clouds": 16,
+     "avg7": 3.782
     },
-    "change_since_letter": 0.0774,
-    "clouds_rentable": 17,
-    "clouds_sold_out": 4
+    "change_since_letter": 0.0837,
+    "clouds_rentable": 16,
+    "clouds_sold_out": 5
    },
    "h200": {
     "name": "H200",
@@ -3377,9 +3377,9 @@
      },
      {
       "date": "2026-12-20",
-      "close": 5.14,
+      "close": 4.93,
       "clouds": 12,
-      "avg7": 4.946
+      "avg7": 4.916
      }
     ],
     "at_letter": {
@@ -3390,11 +3390,11 @@
     },
     "latest": {
      "date": "2026-12-20",
-     "close": 5.14,
+     "close": 4.93,
      "clouds": 12,
-     "avg7": 4.946
+     "avg7": 4.916
     },
-    "change_since_letter": 0.0397,
+    "change_since_letter": 0.0334,
     "clouds_rentable": 12,
     "clouds_sold_out": 6
    },
@@ -3754,11 +3754,11 @@
   "ant_q1_annualised": "$105B",
   "h100_list_move": "flat",
   "h100_rent_move": "up 8%",
-  "h200_rent_move": "up 4%",
+  "h200_rent_move": "up 3%",
   "b200_rent_move": "up 19%",
   "h100_pm_first": "$2.77",
   "h100_pm_first_month": "December 2026",
-  "h100_pm_last": "$2.66",
+  "h100_pm_last": "$2.64",
   "h100_pm_last_month": "September 2027",
   "kioxia_move": "up 20%",
   "hynix_move": "up 6%",
