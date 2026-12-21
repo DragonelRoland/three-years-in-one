@@ -11,7 +11,7 @@
       "note": "Net returns as stated in the letter. The fund reports only in its letters, so this block changes once a quarter."
     }
   },
-  "verdicts_reviewed": "2026-12-20",
+  "verdicts_reviewed": "2026-12-21",
   "verdicts_note": "Numbers inside the verdicts update daily with the data. The wording is reviewed weekly and has not been checked by a second person.",
   "scenarios": [
     {
@@ -269,7 +269,22 @@
       "measure": "Anthropic's share price and its multiple of consensus revenue.",
       "changes_verdict": "The price after the lock-up expiry and after Q4 results.",
       "chart": "px:ANT",
-      "evidence": []
+      "evidence": [
+        {
+          "date": "2026-12-15",
+          "title": "Why Anthropic Stock Was Climbing Again Today",
+          "url": "https://fool.com/investing/2026/12/15/why-anthropic-stock-was-climbing-again-today",
+          "source": "Motley Fool",
+          "leans": "salp"
+        },
+        {
+          "date": "2026-12-16",
+          "title": "Can Anthropic's market absorb 1.7 billion shares after its first earnings report?",
+          "url": "https://ceoworld.biz/2026/12/16/can-anthropics-market-absorb-1-7-billion-shares-after-its-first-earnings-report/",
+          "source": "CEOWORLD magazine",
+          "leans": "neutral"
+        }
+      ]
     },
     {
       "id": "anthropic-most-profitable",
