@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-24T13:59:56+00:00",
+ "generated_at": "2026-12-25T13:57:27+00:00",
  "letter_date": "2026-11-24",
  "eci": {
   "source": "Epoch AI, Epoch Capabilities Index (CC BY 4.0)",
@@ -178,9 +178,9 @@
   ],
   "baseline_points_per_year_2024_25": 17.22,
   "trailing_12m_points": 20.04,
-  "ytd_2026_annualised_points": 20.43,
+  "ytd_2026_annualised_points": 20.37,
   "multiplier_trailing_12m": 1.16,
-  "multiplier_2026_ytd": 1.19,
+  "multiplier_2026_ytd": 1.18,
   "frontier_at_letter": 172.09,
   "frontier_end_2026_needed_note": "2027 multiplier = points gained in 2027 / baseline points per year"
  },
@@ -684,9 +684,9 @@
     "y30": 3.22
    },
    {
-    "date": "2026-12-23",
-    "y10": 2.86,
-    "y30": 3.26
+    "date": "2026-12-24",
+    "y10": 2.87,
+    "y30": 3.27
    }
   ],
   "at_letter": {
@@ -695,9 +695,9 @@
    "y30": 3.19
   },
   "latest": {
-   "date": "2026-12-23",
-   "y10": 2.86,
-   "y30": 3.26
+   "date": "2026-12-24",
+   "y10": 2.87,
+   "y30": 3.27
   }
  },
  "prices": {
@@ -710,9 +710,9 @@
     "currency": "USD",
     "base_date": "2026-11-24",
     "base_close": 81.91,
-    "latest_date": "2026-12-23",
-    "latest_close": 152.91,
-    "return_since_letter": 0.8668,
+    "latest_date": "2026-12-24",
+    "latest_close": 157.05,
+    "return_since_letter": 0.9173,
     "series": [
      {
       "date": "2026-11-24",
@@ -797,6 +797,10 @@
      {
       "date": "2026-12-23",
       "idx": 186.68
+     },
+     {
+      "date": "2026-12-24",
+      "idx": 191.73
      }
     ]
    },
@@ -910,9 +914,9 @@
     "currency": "JPY",
     "base_date": "2026-11-24",
     "base_close": 8034.0,
-    "latest_date": "2026-12-24",
-    "latest_close": 8920.0,
-    "return_since_letter": 0.1103,
+    "latest_date": "2026-12-25",
+    "latest_close": 8847.0,
+    "return_since_letter": 0.1012,
     "series": [
      {
       "date": "2026-11-24",
@@ -1005,6 +1009,10 @@
      {
       "date": "2026-12-24",
       "idx": 111.03
+     },
+     {
+      "date": "2026-12-25",
+      "idx": 110.12
      }
     ]
    },
@@ -1014,9 +1022,9 @@
     "currency": "USD",
     "base_date": "2026-11-24",
     "base_close": 156.41,
-    "latest_date": "2026-12-23",
-    "latest_close": 217.51,
-    "return_since_letter": 0.3906,
+    "latest_date": "2026-12-24",
+    "latest_close": 212.42,
+    "return_since_letter": 0.3581,
     "series": [
      {
       "date": "2026-11-24",
@@ -1101,6 +1109,10 @@
      {
       "date": "2026-12-23",
       "idx": 139.06
+     },
+     {
+      "date": "2026-12-24",
+      "idx": 135.81
      }
     ]
    },
@@ -1110,9 +1122,9 @@
     "currency": "USD",
     "base_date": "2026-11-24",
     "base_close": 16.76,
-    "latest_date": "2026-12-23",
-    "latest_close": 31.09,
-    "return_since_letter": 0.855,
+    "latest_date": "2026-12-24",
+    "latest_close": 31.73,
+    "return_since_letter": 0.8932,
     "series": [
      {
       "date": "2026-11-24",
@@ -1197,6 +1209,10 @@
      {
       "date": "2026-12-23",
       "idx": 185.5
+     },
+     {
+      "date": "2026-12-24",
+      "idx": 189.32
      }
     ]
    },
@@ -1310,9 +1326,9 @@
     "currency": "USD",
     "base_date": "2026-11-24",
     "base_close": 42.605,
-    "latest_date": "2026-12-23",
-    "latest_close": 55.74,
-    "return_since_letter": 0.3083,
+    "latest_date": "2026-12-24",
+    "latest_close": 57.05,
+    "return_since_letter": 0.339,
     "series": [
      {
       "date": "2026-11-24",
@@ -1397,6 +1413,10 @@
      {
       "date": "2026-12-23",
       "idx": 130.83
+     },
+     {
+      "date": "2026-12-24",
+      "idx": 133.9
      }
     ]
    },
@@ -1406,9 +1426,9 @@
     "currency": "USD",
     "base_date": "2026-11-24",
     "base_close": 87.31,
-    "latest_date": "2026-12-23",
-    "latest_close": 95.31,
-    "return_since_letter": 0.0916,
+    "latest_date": "2026-12-24",
+    "latest_close": 95.17,
+    "return_since_letter": 0.09,
     "series": [
      {
       "date": "2026-11-24",
@@ -1493,6 +1513,10 @@
      {
       "date": "2026-12-23",
       "idx": 109.16
+     },
+     {
+      "date": "2026-12-24",
+      "idx": 109.0
      }
     ]
    },
@@ -1502,9 +1526,9 @@
     "currency": "USD",
     "base_date": "2026-11-24",
     "base_close": 12.95,
-    "latest_date": "2026-12-23",
-    "latest_close": 12.65,
-    "return_since_letter": -0.0232,
+    "latest_date": "2026-12-24",
+    "latest_close": 13.74,
+    "return_since_letter": 0.061,
     "series": [
      {
       "date": "2026-11-24",
@@ -1589,6 +1613,10 @@
      {
       "date": "2026-12-23",
       "idx": 97.68
+     },
+     {
+      "date": "2026-12-24",
+      "idx": 106.1
      }
     ]
    },
@@ -1598,9 +1626,9 @@
     "currency": "USD",
     "base_date": "2026-11-24",
     "base_close": 155.38,
-    "latest_date": "2026-12-23",
-    "latest_close": 140.81,
-    "return_since_letter": -0.0938,
+    "latest_date": "2026-12-24",
+    "latest_close": 141.83,
+    "return_since_letter": -0.0872,
     "series": [
      {
       "date": "2026-11-24",
@@ -1685,6 +1713,10 @@
      {
       "date": "2026-12-23",
       "idx": 90.62
+     },
+     {
+      "date": "2026-12-24",
+      "idx": 91.28
      }
     ]
    },
@@ -1694,9 +1726,9 @@
     "currency": "USD",
     "base_date": "2026-11-24",
     "base_close": 496.13,
-    "latest_date": "2026-12-23",
-    "latest_close": 460.21,
-    "return_since_letter": -0.0724,
+    "latest_date": "2026-12-24",
+    "latest_close": 466.63,
+    "return_since_letter": -0.0595,
     "series": [
      {
       "date": "2026-11-24",
@@ -1781,6 +1813,10 @@
      {
       "date": "2026-12-23",
       "idx": 92.76
+     },
+     {
+      "date": "2026-12-24",
+      "idx": 94.05
      }
     ]
    },
@@ -1790,9 +1826,9 @@
     "currency": "USD",
     "base_date": "2026-11-24",
     "base_close": 354.07,
-    "latest_date": "2026-12-23",
-    "latest_close": 342.43,
-    "return_since_letter": -0.0329,
+    "latest_date": "2026-12-24",
+    "latest_close": 345.67,
+    "return_since_letter": -0.0237,
     "series": [
      {
       "date": "2026-11-24",
@@ -1877,6 +1913,10 @@
      {
       "date": "2026-12-23",
       "idx": 96.71
+     },
+     {
+      "date": "2026-12-24",
+      "idx": 97.63
      }
     ]
    },
@@ -1886,9 +1926,9 @@
     "currency": "USD",
     "base_date": "2026-11-24",
     "base_close": 1336.0601,
-    "latest_date": "2026-12-23",
-    "latest_close": 1365.01,
-    "return_since_letter": 0.0217,
+    "latest_date": "2026-12-24",
+    "latest_close": 1344.54,
+    "return_since_letter": 0.0063,
     "series": [
      {
       "date": "2026-11-24",
@@ -1973,6 +2013,10 @@
      {
       "date": "2026-12-23",
       "idx": 102.17
+     },
+     {
+      "date": "2026-12-24",
+      "idx": 100.63
      }
     ]
    },
@@ -1982,9 +2026,9 @@
     "currency": "USD",
     "base_date": "2026-11-24",
     "base_close": 1407.59,
-    "latest_date": "2026-12-23",
-    "latest_close": 1329.23,
-    "return_since_letter": -0.0557,
+    "latest_date": "2026-12-24",
+    "latest_close": 1349.8101,
+    "return_since_letter": -0.041,
     "series": [
      {
       "date": "2026-11-24",
@@ -2069,6 +2113,10 @@
      {
       "date": "2026-12-23",
       "idx": 94.43
+     },
+     {
+      "date": "2026-12-24",
+      "idx": 95.9
      }
     ]
    },
@@ -2078,9 +2126,9 @@
     "currency": "USD",
     "base_date": "2026-11-24",
     "base_close": 426.75,
-    "latest_date": "2026-12-23",
-    "latest_close": 451.68,
-    "return_since_letter": 0.0584,
+    "latest_date": "2026-12-24",
+    "latest_close": 448.65,
+    "return_since_letter": 0.0513,
     "series": [
      {
       "date": "2026-11-24",
@@ -2165,6 +2213,10 @@
      {
       "date": "2026-12-23",
       "idx": 105.84
+     },
+     {
+      "date": "2026-12-24",
+      "idx": 105.13
      }
     ]
    },
@@ -2174,9 +2226,9 @@
     "currency": "USD",
     "base_date": "2026-11-24",
     "base_close": 718.78,
-    "latest_date": "2026-12-23",
-    "latest_close": 734.44,
-    "return_since_letter": 0.0218,
+    "latest_date": "2026-12-24",
+    "latest_close": 740.23,
+    "return_since_letter": 0.0298,
     "series": [
      {
       "date": "2026-11-24",
@@ -2261,6 +2313,10 @@
      {
       "date": "2026-12-23",
       "idx": 102.18
+     },
+     {
+      "date": "2026-12-24",
+      "idx": 102.98
      }
     ]
    },
@@ -2270,9 +2326,9 @@
     "currency": "USD",
     "base_date": "2026-11-24",
     "base_close": 95.35,
-    "latest_date": "2026-12-23",
-    "latest_close": 103.58,
-    "return_since_letter": 0.0863,
+    "latest_date": "2026-12-24",
+    "latest_close": 104.87,
+    "return_since_letter": 0.0998,
     "series": [
      {
       "date": "2026-11-24",
@@ -2357,6 +2413,10 @@
      {
       "date": "2026-12-23",
       "idx": 108.63
+     },
+     {
+      "date": "2026-12-24",
+      "idx": 109.98
      }
     ]
    }
@@ -2367,15 +2427,15 @@
    "title": "Will Anthropic (ANT) 2027 revenue be above __?",
    "url": "https://polymarket.com/event/will-anthropic-ant-2027-revenue-be-above",
    "end": "2028-02-25",
-   "volume_usd": 647296,
+   "volume_usd": 701346,
    "ladder": [
     {
      "above": 100.0,
-     "p": 0.845
+     "p": 0.905
     },
     {
      "above": 120.0,
-     "p": 0.755
+     "p": 0.775
     },
     {
      "above": 140.0,
@@ -2400,7 +2460,7 @@
    "title": "Will Anthropic (ANT) Q1 revenue be above __?",
    "url": "https://polymarket.com/event/will-anthropic-ant-q1-revenue-be-above",
    "end": "2027-05-14",
-   "volume_usd": 176219,
+   "volume_usd": 188056,
    "ladder": [
     {
      "above": 23.0,
@@ -2420,7 +2480,7 @@
     },
     {
      "above": 33.0,
-     "p": 0.185
+     "p": 0.165
     }
    ],
    "implied_median": 26.17
@@ -2428,7 +2488,7 @@
   "h100_rental_curve": [
    {
     "month": "2026-12",
-    "implied_median_usd_per_hour": 2.75,
+    "implied_median_usd_per_hour": 2.77,
     "ladder": [
      {
       "above": 2.4,
@@ -2436,43 +2496,43 @@
      },
      {
       "above": 2.5,
-      "p": 0.9955
+      "p": 0.994
      },
      {
       "above": 2.6,
-      "p": 0.99
+      "p": 0.9855
      },
      {
       "above": 2.7,
-      "p": 0.912
+      "p": 0.9755
      },
      {
       "above": 2.8,
-      "p": 0.105
+      "p": 0.255
      },
      {
       "above": 2.9,
-      "p": 0.0105
+      "p": 0.011
      },
      {
       "above": 3.0,
-      "p": 0.007
+      "p": 0.0085
      },
      {
       "above": 3.1,
-      "p": 0.0065
+      "p": 0.0025
      },
      {
       "above": 3.2,
-      "p": 0.004
+      "p": 0.0035
      },
      {
       "above": 3.3,
-      "p": 0.005
+      "p": 0.003
      },
      {
       "above": 3.4,
-      "p": 0.0045
+      "p": 0.0055
      },
      {
       "above": 3.5,
@@ -2480,11 +2540,11 @@
      }
     ],
     "url": "https://polymarket.com/event/h100-average-rental-price-in-december-2026",
-    "volume_usd": 5001849
+    "volume_usd": 5049298
    },
    {
     "month": "2027-01",
-    "implied_median_usd_per_hour": 2.63,
+    "implied_median_usd_per_hour": 2.72,
     "ladder": [
      {
       "above": 1.5,
@@ -2492,43 +2552,43 @@
      },
      {
       "above": 2.1,
-      "p": 0.9585
+      "p": 0.9685
      },
      {
       "above": 2.3,
-      "p": 0.895
+      "p": 0.915
      },
      {
       "above": 2.4,
-      "p": 0.805
+      "p": 0.865
      },
      {
       "above": 2.5,
-      "p": 0.685
+      "p": 0.795
      },
      {
       "above": 2.6,
-      "p": 0.545
+      "p": 0.655
      },
      {
       "above": 2.7,
-      "p": 0.385
+      "p": 0.535
      },
      {
       "above": 2.8,
-      "p": 0.265
+      "p": 0.375
      },
      {
       "above": 2.9,
-      "p": 0.155
+      "p": 0.215
      },
      {
       "above": 3.0,
-      "p": 0.125
+      "p": 0.135
      },
      {
       "above": 3.1,
-      "p": 0.075
+      "p": 0.085
      },
      {
       "above": 3.2,
@@ -2540,19 +2600,19 @@
      },
      {
       "above": 3.4,
-      "p": 0.045
+      "p": 0.0365
      },
      {
       "above": 3.5,
-      "p": 0.0395
+      "p": 0.0235
      },
      {
       "above": 3.6,
-      "p": 0.0395
+      "p": 0.0235
      },
      {
       "above": 3.7,
-      "p": 0.0265
+      "p": 0.0185
      },
      {
       "above": 3.9,
@@ -2564,15 +2624,15 @@
      }
     ],
     "url": "https://polymarket.com/event/h100-average-rental-price-in-january-2027",
-    "volume_usd": 5582534
+    "volume_usd": 5663393
    },
    {
     "month": "2027-02",
-    "implied_median_usd_per_hour": 2.64,
+    "implied_median_usd_per_hour": 2.71,
     "ladder": [
      {
       "above": 1.4,
-      "p": 0.9825
+      "p": 0.9815
      },
      {
       "above": 1.8,
@@ -2580,19 +2640,19 @@
      },
      {
       "above": 2.2,
-      "p": 0.845
+      "p": 0.875
      },
      {
       "above": 2.4,
-      "p": 0.725
+      "p": 0.765
      },
      {
       "above": 2.6,
-      "p": 0.525
+      "p": 0.595
      },
      {
       "above": 2.8,
-      "p": 0.385
+      "p": 0.415
      },
      {
       "above": 3.0,
@@ -2604,11 +2664,11 @@
      },
      {
       "above": 3.4,
-      "p": 0.135
+      "p": 0.125
      },
      {
       "above": 3.6,
-      "p": 0.095
+      "p": 0.085
      },
      {
       "above": 3.8,
@@ -2616,7 +2676,7 @@
      },
      {
       "above": 4.2,
-      "p": 0.0415
+      "p": 0.0435
      },
      {
       "above": 4.6,
@@ -2624,15 +2684,15 @@
      },
      {
       "above": 5.6,
-      "p": 0.0165
+      "p": 0.0175
      }
     ],
     "url": "https://polymarket.com/event/h100-average-rental-price-in-february-2027",
-    "volume_usd": 1870579
+    "volume_usd": 1918304
    },
    {
     "month": "2027-03",
-    "implied_median_usd_per_hour": 2.67,
+    "implied_median_usd_per_hour": 2.7,
     "ladder": [
      {
       "above": 1.4,
@@ -2648,7 +2708,7 @@
      },
      {
       "above": 2.2,
-      "p": 0.775
+      "p": 0.765
      },
      {
       "above": 2.4,
@@ -2656,11 +2716,11 @@
      },
      {
       "above": 2.6,
-      "p": 0.545
+      "p": 0.565
      },
      {
       "above": 2.8,
-      "p": 0.425
+      "p": 0.435
      },
      {
       "above": 3.0,
@@ -2676,7 +2736,7 @@
      },
      {
       "above": 3.6,
-      "p": 0.145
+      "p": 0.125
      },
      {
       "above": 3.8,
@@ -2684,7 +2744,7 @@
      },
      {
       "above": 4.0,
-      "p": 0.085
+      "p": 0.095
      },
      {
       "above": 4.4,
@@ -2696,7 +2756,7 @@
      }
     ],
     "url": "https://polymarket.com/event/h100-average-rental-price-in-march-2027",
-    "volume_usd": 2026118
+    "volume_usd": 2103293
    },
    {
     "month": "2027-09",
@@ -2720,11 +2780,11 @@
      },
      {
       "above": 2.0,
-      "p": 0.705
+      "p": 0.715
      },
      {
       "above": 2.2,
-      "p": 0.665
+      "p": 0.655
      },
      {
       "above": 2.4,
@@ -2740,7 +2800,7 @@
      },
      {
       "above": 3.0,
-      "p": 0.395
+      "p": 0.415
      },
      {
       "above": 3.2,
@@ -2792,7 +2852,7 @@
      }
     ],
     "url": "https://polymarket.com/event/h100-average-rental-price-in-september-2027",
-    "volume_usd": 402880
+    "volume_usd": 404217
    }
   ],
   "source": "Polymarket (gamma API). Implied median = threshold where P(above) crosses 50%, interpolated."
@@ -3225,6 +3285,11 @@
     "date": "2026-12-24",
     "index": 4.62,
     "spot": 2.95
+   },
+   {
+    "date": "2026-12-25",
+    "index": 4.62,
+    "spot": 2.95
    }
   ],
   "at_letter": {
@@ -3233,7 +3298,7 @@
    "spot": 2.95
   },
   "latest": {
-   "date": "2026-12-24",
+   "date": "2026-12-25",
    "index": 4.62,
    "spot": 2.95
   }
@@ -3451,9 +3516,15 @@
      },
      {
       "date": "2026-12-24",
+      "close": 3.49,
+      "clouds": 13,
+      "avg7": 3.717
+     },
+     {
+      "date": "2026-12-25",
       "close": 3.745,
-      "clouds": 14,
-      "avg7": 3.753
+      "clouds": 16,
+      "avg7": 3.709
      }
     ],
     "at_letter": {
@@ -3463,14 +3534,14 @@
      "avg7": 3.49
     },
     "latest": {
-     "date": "2026-12-24",
+     "date": "2026-12-25",
      "close": 3.745,
-     "clouds": 14,
-     "avg7": 3.753
+     "clouds": 16,
+     "avg7": 3.709
     },
-    "change_since_letter": 0.0754,
-    "clouds_rentable": 14,
-    "clouds_sold_out": 7
+    "change_since_letter": 0.0628,
+    "clouds_rentable": 16,
+    "clouds_sold_out": 5
    },
    "h200": {
     "name": "H200",
@@ -3681,9 +3752,15 @@
      },
      {
       "date": "2026-12-24",
-      "close": 4.85,
-      "clouds": 13,
-      "avg7": 4.962
+      "close": 5.135,
+      "clouds": 14,
+      "avg7": 5.003
+     },
+     {
+      "date": "2026-12-25",
+      "close": 5.06,
+      "clouds": 14,
+      "avg7": 5.011
      }
     ],
     "at_letter": {
@@ -3693,13 +3770,13 @@
      "avg7": 4.757
     },
     "latest": {
-     "date": "2026-12-24",
-     "close": 4.85,
-     "clouds": 13,
-     "avg7": 4.962
+     "date": "2026-12-25",
+     "close": 5.06,
+     "clouds": 14,
+     "avg7": 5.011
     },
-    "change_since_letter": 0.0431,
-    "clouds_rentable": 13,
+    "change_since_letter": 0.0534,
+    "clouds_rentable": 14,
     "clouds_sold_out": 5
    },
    "b200": {
@@ -3911,9 +3988,15 @@
      },
      {
       "date": "2026-12-24",
-      "close": 9.405,
-      "clouds": 9,
-      "avg7": 9.856
+      "close": 9.9944,
+      "clouds": 8,
+      "avg7": 9.94
+     },
+     {
+      "date": "2026-12-25",
+      "close": 9.9944,
+      "clouds": 10,
+      "avg7": 10.113
      }
     ],
     "at_letter": {
@@ -3923,14 +4006,14 @@
      "avg7": 7.772
     },
     "latest": {
-     "date": "2026-12-24",
-     "close": 9.405,
-     "clouds": 9,
-     "avg7": 9.856
+     "date": "2026-12-25",
+     "close": 9.9944,
+     "clouds": 10,
+     "avg7": 10.113
     },
-    "change_since_letter": 0.2681,
-    "clouds_rentable": 9,
-    "clouds_sold_out": 5
+    "change_since_letter": 0.3012,
+    "clouds_rentable": 10,
+    "clouds_sold_out": 6
    }
   }
  },
@@ -4073,29 +4156,29 @@
   "eci_2026_pace": "1.2x",
   "eci_top_model": "GPT-Ada",
   "eci_top_date": "21 December",
-  "ant_move": "up 87%",
-  "ant_price": "152.91",
-  "ant_date": "23 December",
+  "ant_move": "up 92%",
+  "ant_price": "157.05",
+  "ant_date": "24 December",
   "ant_2027_median": "$148B",
   "ant_2027_p180": "28%",
   "ant_q1_median": "$26B",
   "ant_q1_annualised": "$105B",
   "h100_list_move": "flat",
-  "h100_rent_move": "up 8%",
-  "h200_rent_move": "up 4%",
-  "b200_rent_move": "up 27%",
-  "h100_pm_first": "$2.75",
+  "h100_rent_move": "up 6%",
+  "h200_rent_move": "up 5%",
+  "b200_rent_move": "up 30%",
+  "h100_pm_first": "$2.77",
   "h100_pm_first_month": "December 2026",
   "h100_pm_last": "$2.66",
   "h100_pm_last_month": "September 2027",
-  "kioxia_move": "up 11%",
+  "kioxia_move": "up 10%",
   "hynix_move": "up 2%",
   "samsung_move": "down 3%",
   "nvda_move": "down 9%",
   "capex_latest": "$201.9B",
   "capex_quarter": "third quarter of 2026",
   "capex_yoy": "108% more than",
-  "real_10y": "2.86%",
+  "real_10y": "2.87%",
   "real_10y_at_letter": "2.79%"
  }
 }
