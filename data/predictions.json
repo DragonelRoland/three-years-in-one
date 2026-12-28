@@ -11,7 +11,7 @@
       "note": "Net returns as stated in the letter. The fund reports only in its letters, so this block changes once a quarter."
     }
   },
-  "verdicts_reviewed": "2026-12-20",
+  "verdicts_reviewed": "2026-12-28",
   "verdicts_note": "Numbers inside the verdicts update daily with the data. The wording is reviewed weekly and has not been checked by a second person.",
   "scenarios": [
     {
@@ -127,11 +127,18 @@
       "due": "2026-12-31",
       "status": "leans_market",
       "confidence": "low",
-      "verdict": "On the public proxy, 2026 ran at {eci_2026_pace} the 2024-25 pace, not 1.5-2x. The claim is about research speed inside the labs, which released models show only with a delay, so this is a weak reading.",
+      "verdict": "On the public proxy, 2026 ran at {eci_2026_pace} the 2024-25 pace, not 1.5-2x. Anthropic released Opus 5.6 and Sonnet 5.6 on 21 December, but no lab has disclosed research speed-up. The claim is about research speed inside the labs, which releases show only with a delay, so this stays a weak reading.",
       "measure": "Same Epoch proxy as above, for 2026.",
       "changes_verdict": "A frontier release before 31 December, or lab disclosures of research speed-up.",
       "chart": "eci",
       "evidence": [
+        {
+          "date": "2026-12-21",
+          "title": "Anthropic ships Claude Opus 5.6 and Sonnet 5.6 amid backlash over its pretraining block",
+          "url": "https://siliconangle.com/2026/12/21/anthropic-ships-claude-opus-5-6-and-sonnet-5-6-amid-backlash-over-its-pretraining-block/",
+          "source": "SiliconANGLE",
+          "leans": "neutral"
+        },
         {
           "date": "2026-11-09",
           "title": "Epoch Capabilities Index data",
